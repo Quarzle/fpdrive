@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bcssjgojb0tat"]
+
+[ext_resource type="PackedScene" uid="uid://ceq1dvdvbsidw" path="res://models/arms.glb" id="1_muf2m"]
+[ext_resource type="Script" uid="uid://dwctso56hrg4f" path="res://scripts/arms.gd" id="2_dy6di"]
+
+[node name="arms" unique_id=393830721 instance=ExtResource("1_muf2m")]
+script = ExtResource("2_dy6di")
+
+[node name="HandBase" parent="." index="0" unique_id=811597192]
+transform = Transform3D(-1.3550531e-09, -0.138, 0, 0.031, -6.0321717e-09, 0, 0, 0, 0.1, 0.2, 0.1, 0)
+visible = false
+
+[node name="HandPointer" parent="." index="1" unique_id=136411840]
+transform = Transform3D(-1.3550531e-09, -0.138, 0, 0.031, -6.0321717e-09, 0, 0, 0, 0.1, 0.2, 0.1, 0)
+
+[node name="HandGrab" parent="." index="2" unique_id=478389603]
+transform = Transform3D(-1.3550531e-09, -0.138, 0, 0.031, -6.0321717e-09, 0, 0, 0, 0.1, 0.2, 0.1, 0)
+visible = false

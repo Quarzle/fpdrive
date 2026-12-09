@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dq6ctgxl5tby7"]
+
+[ext_resource type="PackedScene" uid="uid://bhgsjqj0s41f5" path="res://scenes/world.tscn" id="1_aynem"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_aynem"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_bottom_color = Color(0.6666667, 0.5921569, 0.5686275, 1)
+
+[sub_resource type="Sky" id="Sky_jooxx"]
+sky_material = SubResource("ProceduralSkyMaterial_aynem")
+
+[sub_resource type="Environment" id="Environment_rnotf"]
+background_mode = 2
+sky = SubResource("Sky_jooxx")
+tonemap_mode = 2
+ssao_enabled = true
+ssao_intensity = 4.4
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.66525143, 0.5933748, 0.56769365, 1)
+fog_density = 1.0
+fog_sky_affect = 0.0
+adjustment_enabled = true
+
+[node name="Master" type="Control" unique_id=333255751]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=397619172]
+environment = SubResource("Environment_rnotf")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1715753945]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 4
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1966982370]
+own_world_3d = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+audio_listener_enable_3d = true
+size = Vector2i(288, 162)
+render_target_update_mode = 0
+
+[node name="World" parent="." unique_id=1385867362 instance=ExtResource("1_aynem")]

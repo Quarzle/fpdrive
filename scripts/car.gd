@@ -1,0 +1,148 @@
+extends Node3D
+
+const look_strength = 0.75
+const road_width = 12
+
+var steer_speed = 3
+
+@export var camera: Camera3D
+@export var arm: Arm
+@export var wheel: Node3D
+
+@export var wheel_x: float = -2.25
+@export var dashboard_y: float = 0.85
+@export var fallback_distance: float = 1.5
+@export var follow_speed: float = 12.0
+@export var max_look_distance: float = 2.5
+
+var steering_wheel_hand_angle_start := 0.0
+var steering_wheel_rotation_offset = 0
+var velocity = Vector3(0, 0, 0)
+
+
+func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		var remapped = -((event.position / get_viewport().get_visible_rect().size) - Vector2(0, 0.5))
+		camera.rotation = Vector3(remapped.y * look_strength, 90 + remapped.x * look_strength, 0)
+
+		# arm.global_position = camera.global_position - camera.global_basis.z * 2.0
+		# print(arm.position)
+
+
+func _process(delta: float) -> void:
+	var mouse_pos := get_viewport().get_mouse_position()
+
+	# Calculate the mouse ray and target in this node's local space.
+	var ray_origin_local := to_local(camera.project_ray_origin(mouse_pos))
+	var ray_dir_local := global_basis.inverse() * camera.project_ray_normal(mouse_pos)
+	ray_dir_local = ray_dir_local.normalized()
+
+	var target_local: Variant = null
+
+	var wheel_plane := Plane(Vector3.RIGHT, wheel_x)
+	target_local = get_valid_plane_hit(
+		wheel_plane, ray_origin_local, ray_dir_local
+	)
+
+	if target_local != null and target_local.z < 0.4:
+		target_local = null
+
+	if target_local == null:
+		var dashboard_plane := Plane(Vector3.UP, dashboard_y)
+		target_local = get_valid_plane_hit(
+			dashboard_plane, ray_origin_local, ray_dir_local
+		)
+
+		if target_local != null and target_local.z > 0.4:
+			target_local = null
+
+	if target_local == null:
+		target_local = ray_origin_local + ray_dir_local * fallback_distance
+
+	if Input.is_action_pressed("Press"):
+		if target_local.z > 0.4:
+			arm.set_arm_mode(arm.Mode.GRAB)
+		else:
+			target_local.y -= 0.1
+	else:
+		if target_local.z < 0.4:
+			arm.set_arm_mode(arm.Mode.POINTER)
+		else:
+			arm.set_arm_mode(arm.Mode.BASE)
+
+	# Move the arm toward the target.
+	var target_global := to_global(target_local)
+	arm.global_position = arm.global_position.lerp(
+		target_global,
+		1.0 - exp(-follow_speed * delta)
+	)
+
+	var wheel_neutral := PI / 12.0
+	var arm_local := to_local(arm.global_position)
+	var wheel_local := to_local(wheel.global_position)
+	var hand_offset := arm_local - wheel_local
+	var hand_angle := atan2(hand_offset.y, hand_offset.z)
+
+	if wheel.global_position.distance_squared_to(arm.global_position) < 0.7:
+		if Input.is_action_just_pressed("Press") and arm.get_arm_mode() == Arm.Mode.GRAB:
+			steering_wheel_hand_angle_start = hand_angle
+			steering_wheel_rotation_offset = wheel.rotation.x - wheel_neutral
+
+		if arm.get_arm_mode() == Arm.Mode.GRAB:
+			var hand_angle_change := wrapf(
+				hand_angle - steering_wheel_hand_angle_start,
+				-PI,
+				PI
+			)
+
+			var proposed_rotation = steering_wheel_rotation_offset - hand_angle_change
+
+			wheel.rotation.x = clamp(
+				proposed_rotation,
+				-PI / 3.0,
+				PI / 3.0
+			) + wheel_neutral
+
+			arm.rotation.x = lerp_angle(
+				arm.rotation.x,
+				-wrapf(hand_angle, -PI, PI) + PI / 2.0,
+				0.35
+			)
+		else:
+			arm.rotation.x = lerp_angle(arm.rotation.x, 0.0, 0.4)
+			wheel.rotation.x = ((wheel.rotation.x - wheel_neutral) * 0.95) + wheel_neutral
+	else:
+		arm.rotation.x = lerp_angle(arm.rotation.x, 0.0, 0.4)
+		wheel.rotation.x = ((wheel.rotation.x - wheel_neutral) * 0.95) + wheel_neutral
+
+
+
+func get_valid_plane_hit(
+		plane: Plane,
+		ray_origin: Vector3,
+		ray_dir: Vector3
+) -> Variant:
+	var hit: Variant = plane.intersects_ray(ray_origin, ray_dir)
+
+	if hit == null:
+		return null
+
+	if ray_origin.distance_to(hit) > max_look_distance:
+		return null
+
+	return hit
+
+
+
+func _physics_process(delta: float) -> void:
+	velocity.z += (wheel.rotation.x - (PI/12)) * steer_speed
+
+	position += velocity * delta
+	if abs(position.z) > road_width:
+		position -= velocity * delta
+	velocity *= 0.9
+	rotation.y = velocity.z * 0.01
