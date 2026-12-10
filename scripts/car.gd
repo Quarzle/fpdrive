@@ -44,18 +44,14 @@ func _process(delta: float) -> void:
 	var target_local: Variant = null
 
 	var wheel_plane := Plane(Vector3.RIGHT, wheel_x)
-	target_local = get_valid_plane_hit(
-		wheel_plane, ray_origin_local, ray_dir_local
-	)
+	target_local = get_valid_plane_hit(wheel_plane, ray_origin_local, ray_dir_local)
 
 	if target_local != null and target_local.z < 0.4:
 		target_local = null
 
 	if target_local == null:
 		var dashboard_plane := Plane(Vector3.UP, dashboard_y)
-		target_local = get_valid_plane_hit(
-			dashboard_plane, ray_origin_local, ray_dir_local
-		)
+		target_local = get_valid_plane_hit(dashboard_plane, ray_origin_local, ray_dir_local)
 
 		if target_local != null and target_local.z > 0.4:
 			target_local = null
@@ -76,10 +72,7 @@ func _process(delta: float) -> void:
 
 	# Move the arm toward the target.
 	var target_global := to_global(target_local)
-	arm.global_position = arm.global_position.lerp(
-		target_global,
-		1.0 - exp(-follow_speed * delta)
-	)
+	arm.global_position = arm.global_position.lerp(target_global, 1.0 - exp(-follow_speed * delta))
 
 	var wheel_neutral := PI / 12.0
 	var arm_local := to_local(arm.global_position)
@@ -93,32 +86,20 @@ func _process(delta: float) -> void:
 			steering_wheel_rotation_offset = wheel.rotation.x - wheel_neutral
 
 		if arm.get_arm_mode() == Arm.Mode.GRAB:
-			var hand_angle_change := wrapf(
-				hand_angle - steering_wheel_hand_angle_start,
-				-PI,
-				PI
-			)
-
+			var hand_angle_change := wrapf(hand_angle - steering_wheel_hand_angle_start, -PI, PI)
 			var proposed_rotation = steering_wheel_rotation_offset - hand_angle_change
 
-			wheel.rotation.x = clamp(
-				proposed_rotation,
-				-PI / 3.0,
-				PI / 3.0
-			) + wheel_neutral
+			wheel.rotation.x = clamp(proposed_rotation, -PI / 3.0, PI / 3.0) + wheel_neutral
 
-			arm.rotation.x = lerp_angle(
-				arm.rotation.x,
-				-wrapf(hand_angle, -PI, PI) + PI / 2.0,
-				0.35
-			)
+			var arm_target_x = -wrapf(hand_angle, -PI, PI) + PI / 2.0
+			var arm_target_rotation = Quaternion(Vector3.RIGHT, arm_target_x)
+			arm.quaternion = arm.quaternion.slerp(arm_target_rotation, 0.35)
 		else:
-			arm.rotation.x = lerp_angle(arm.rotation.x, 0.0, 0.4)
+			arm.quaternion = arm.quaternion.slerp(Quaternion.IDENTITY, 0.4)
 			wheel.rotation.x = ((wheel.rotation.x - wheel_neutral) * 0.95) + wheel_neutral
 	else:
-		arm.rotation.x = lerp_angle(arm.rotation.x, 0.0, 0.4)
+		arm.quaternion = arm.quaternion.slerp(Quaternion.IDENTITY, 0.4)
 		wheel.rotation.x = ((wheel.rotation.x - wheel_neutral) * 0.95) + wheel_neutral
-
 
 
 func get_valid_plane_hit(

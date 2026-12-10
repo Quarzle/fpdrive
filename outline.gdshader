@@ -4,6 +4,9 @@ render_mode unshaded, blend_mix, depth_draw_never, depth_test_disabled;
 group_uniforms outline;
 uniform vec4 outline_color : source_color = vec4(0.0, 0.0, 0.0, 0.78);
 uniform float depth_threshold = 0.025;
+// Minimum ratio of curvature to local depth change for an edge. Flat surfaces
+// at grazing angles stay well below this; real silhouettes stay above it.
+uniform float silhouette_ratio : hint_range(0.0, 1.0) = 0.5;
 
 group_uniforms thickness;
 uniform float max_thickness : hint_range(0.0, 5.0) = 1.3;
@@ -64,7 +67,25 @@ float detect_depth_edges(DepthSamples s) {
 		s.left + s.right + s.up + s.down +
 		s.top_left + s.top_right + s.bottom_left + s.bottom_right;
 
-	return step(depth_threshold, abs(neighbors - s.center * 8.0));
+	// Curvature of depth around the centre pixel. Zero for a linear (flat) surface.
+	float curvature = abs(neighbors - s.center * 8.0);
+
+	// Largest depth change between the centre and any neighbour.
+	float max_jump = 0.0;
+	max_jump = max(max_jump, abs(s.left         - s.center));
+	max_jump = max(max_jump, abs(s.right        - s.center));
+	max_jump = max(max_jump, abs(s.up           - s.center));
+	max_jump = max(max_jump, abs(s.down         - s.center));
+	max_jump = max(max_jump, abs(s.top_left     - s.center));
+	max_jump = max(max_jump, abs(s.top_right    - s.center));
+	max_jump = max(max_jump, abs(s.bottom_left  - s.center));
+	max_jump = max(max_jump, abs(s.bottom_right - s.center));
+
+	// Curvature must be large in absolute terms and large relative to the local
+	// depth change. Grazing flat surfaces fail the ratio test.
+	float ratio = curvature / max(max_jump, 1e-4);
+	float is_edge = step(depth_threshold, curvature) * step(silhouette_ratio, ratio);
+	return is_edge;
 }
 
 float remap(float value, float from_min, float from_max, float to_min, float to_max) {

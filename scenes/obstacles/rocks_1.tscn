@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://d31pklmkda7r0"]
+
+[ext_resource type="PackedScene" uid="uid://bitssw5c0hryb" path="res://models/rocks1.glb" id="1_bijoa"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bijoa"]
+height = 9.689941
+radius = 4.2246094
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_uq3q6"]
+height = 7.213501
+radius = 2.5800781
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_b53vg"]
+height = 5.8449707
+radius = 2.1450195
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ck0ui"]
+size = Vector3(9.254395, 7, 10.180603)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_kaff4"]
+height = 9.689941
+radius = 5.291504
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_a3bln"]
+height = 9.689941
+radius = 3.0
+
+[node name="rocks1" unique_id=361145970 instance=ExtResource("1_bijoa")]
+
+[node name="CollisionLeft" type="Area3D" parent="." index="1" unique_id=106338110 groups=["damager", "lvl2", "push_right"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionLeft" index="0" unique_id=756173792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.775373, 0.532959, 6.316606)
+shape = SubResource("CylinderShape3D_bijoa")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="CollisionLeft" index="1" unique_id=1152814934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.234816, -0.70526123, 8.319459)
+shape = SubResource("CylinderShape3D_uq3q6")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="CollisionLeft" index="2" unique_id=1177137207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.318096, -1.3895264, 12.3869505)
+shape = SubResource("CylinderShape3D_b53vg")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="CollisionLeft" index="3" unique_id=2011777114]
+transform = Transform3D(0.9156768, 0, 0.40191585, 0, 1, 0, -0.40191585, 0, 0.9156768, -24.001915, 1.6104736, 8.311448)
+shape = SubResource("BoxShape3D_ck0ui")
+
+[node name="CollisionRight" type="Area3D" parent="CollisionLeft" index="4" unique_id=1839745908 groups=["damager", "lvl2", "push_left"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionLeft/CollisionRight" index="0" unique_id=1280941640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.08696, 0.532959, -8.110977)
+shape = SubResource("CylinderShape3D_kaff4")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="CollisionLeft/CollisionRight" index="1" unique_id=527574757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.716095, 0.532959, -13.142856)
+shape = SubResource("CylinderShape3D_a3bln")

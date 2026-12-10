@@ -4,7 +4,8 @@
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_aynem"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_bottom_color = Color(0.6666667, 0.5921569, 0.5686275, 1)
+ground_bottom_color = Color(0.6627451, 0.67058825, 0.6862745, 1)
+ground_horizon_color = Color(0.6627451, 0.67058825, 0.6862745, 1)
 
 [sub_resource type="Sky" id="Sky_jooxx"]
 sky_material = SubResource("ProceduralSkyMaterial_aynem")
@@ -17,7 +18,7 @@ ssao_enabled = true
 ssao_intensity = 4.4
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.66525143, 0.5933748, 0.56769365, 1)
+fog_light_color = Color(0.6627451, 0.67058825, 0.6862745, 1)
 fog_density = 1.0
 fog_sky_affect = 0.0
 adjustment_enabled = true

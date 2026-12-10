@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bhgsjqj0s41f5"]
 
 [ext_resource type="PackedScene" uid="uid://cjoowfd6fujxy" path="res://scenes/car.tscn" id="1_nnsk1"]
-[ext_resource type="PackedScene" uid="uid://ba5k6mh6vu0ip" path="res://scenes/road_segment.tscn" id="2_rwgxs"]
 [ext_resource type="Script" uid="uid://b4nphi0sfocvx" path="res://scripts/generator.gd" id="3_4wyf3"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rwgxs"]
+size = Vector2(200, 200)
 
 [node name="World" type="Node3D" unique_id=1385867362]
 
@@ -11,4 +13,6 @@
 [node name="Generator" type="Node3D" parent="." unique_id=768632640]
 script = ExtResource("3_4wyf3")
 
-[node name="road_segment" parent="Generator" unique_id=82084939 instance=ExtResource("2_rwgxs")]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=591206110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, -0.6, 0)
+mesh = SubResource("PlaneMesh_rwgxs")

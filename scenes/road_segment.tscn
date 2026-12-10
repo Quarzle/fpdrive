@@ -5,3 +5,9 @@
 
 [node name="road_segment" unique_id=82084939 instance=ExtResource("1_tt3t5")]
 script = ExtResource("2_x8o06")
+
+[node name="Road" parent="." index="0" unique_id=282721498]
+transform = Transform3D(40, 0, 0, 0, 4, 0, 0, 0, 16, -40, -0.5, 0)
+
+[node name="lines" parent="." index="1" unique_id=374451814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.19999999, -3, -0.48000002, 8)

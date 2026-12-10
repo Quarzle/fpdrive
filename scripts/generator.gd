@@ -1,27 +1,32 @@
 extends Node3D
 
+const SEGMENT_LENGTH := 80.0
+const SEGMENT_COUNT := 4
+
 var road_segment = load("uid://ba5k6mh6vu0ip") # scenes/road_segment.tscn
 
-var segments = []
-var speed = 10
+var segments: Array[Node3D] = []
+var speed := 35.0
+var distance := 0.0
+var previous_step := 0
 
-var distance = 0
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var s1 = road_segment.instantiate()
-	add_child(s1)
-	segments.append(s1)
+	for i in range(SEGMENT_COUNT):
+		var segment := road_segment.instantiate() as Node3D
+		add_child(segment)
+		segments.append(segment)
 
-	var s2 = road_segment.instantiate()
-	add_child(s2)
-	segments.append(s2)
-	
+func _physics_process(delta: float) -> void:
+	distance += speed * delta
 
+	var current_step := floori(distance / SEGMENT_LENGTH)
+	for _i in range(current_step - previous_step):
+		var recycled = segments.pop_front()
+		segments.push_back(recycled)
+		recycled.regenerate()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	var s1 = segments[0]
-	var s2 = segments[0]
+	previous_step = current_step
 
-
+	var offset := fposmod(distance, SEGMENT_LENGTH)
+	for i in range(segments.size()):
+		segments[i].position.x = offset - i * SEGMENT_LENGTH
