@@ -45,12 +45,12 @@ shape = SubResource("CylinderShape3D_b53vg")
 transform = Transform3D(0.9156768, 0, 0.40191585, 0, 1, 0, -0.40191585, 0, 0.9156768, -24.001915, 1.6104736, 8.311448)
 shape = SubResource("BoxShape3D_ck0ui")
 
-[node name="CollisionRight" type="Area3D" parent="CollisionLeft" index="4" unique_id=1839745908 groups=["damager", "lvl2", "push_left"]]
+[node name="CollisionRight" type="Area3D" parent="." index="2" unique_id=1839745908 groups=["damager", "lvl2", "push_left"]]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionLeft/CollisionRight" index="0" unique_id=1280941640]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionRight" index="0" unique_id=1280941640]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.08696, 0.532959, -8.110977)
 shape = SubResource("CylinderShape3D_kaff4")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="CollisionLeft/CollisionRight" index="1" unique_id=527574757]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="CollisionRight" index="1" unique_id=527574757]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.716095, 0.532959, -13.142856)
 shape = SubResource("CylinderShape3D_a3bln")

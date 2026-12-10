@@ -21,6 +21,8 @@ var velocity = Vector3(0, 0, 0)
 
 var control_timer := 0.0
 
+var targeting_buttons = true
+
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 
@@ -47,26 +49,27 @@ func _process(delta: float) -> void:
 	var wheel_plane := Plane(Vector3.RIGHT, wheel_x)
 	target_local = get_valid_plane_hit(wheel_plane, ray_origin_local, ray_dir_local)
 
-	if target_local != null and target_local.z < 0.4:
-		target_local = null
+	if target_local != null:
+		targeting_buttons = false
 
 	if target_local == null:
 		var dashboard_plane := Plane(Vector3.UP, dashboard_y)
 		target_local = get_valid_plane_hit(dashboard_plane, ray_origin_local, ray_dir_local)
 
-		if target_local != null and target_local.z > 0.4:
-			target_local = null
+		if target_local != null:
+			targeting_buttons = true
 
 	if target_local == null:
 		target_local = ray_origin_local + ray_dir_local * fallback_distance
 
 	if Input.is_action_pressed("Press"):
-		if target_local.z > 0.4:
-			arm.set_arm_mode(arm.Mode.GRAB)
-		else:
+		if targeting_buttons:
 			target_local.y -= 0.1
+		else:
+			arm.set_arm_mode(arm.Mode.GRAB)
+			target_local.y -= 0.02
 	else:
-		if target_local.z < 0.4:
+		if arm.position.y < 2 && targeting_buttons:
 			arm.set_arm_mode(arm.Mode.POINTER)
 		else:
 			arm.set_arm_mode(arm.Mode.BASE)
@@ -162,4 +165,5 @@ func _on_hitbox_area_entered(area: Area3D) -> void:
 			control_timer = 0.5
 
 func die():
+	UI.reset()
 	get_tree().reload_current_scene.call_deferred()

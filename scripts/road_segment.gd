@@ -1,9 +1,10 @@
 extends Node3D
 
 const obstacles = [
-	{"weight": 5, "scene": null},
+	{"weight": 4, "scene": null},
 	{"weight": 5, "scene": preload("uid://d31pklmkda7r0")}, # rocks_1.tscn
 	{"weight": 3, "scene": preload("uid://knfmyya5ibjb")}, # oil.tscn
+	{"weight": 100, "scene": preload("uid://b7y2bwb3cyor3")}, # ufo.tscn
 ]
 
 var obs_node = null
