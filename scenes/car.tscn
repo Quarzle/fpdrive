@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://dxubl3632jqth" path="res://scripts/car.gd" id="2_50v30"]
 [ext_resource type="PackedScene" uid="uid://bcssjgojb0tat" path="res://scenes/arm.tscn" id="2_qt2eu"]
 [ext_resource type="Shader" uid="uid://bakkpdodvmrjv" path="res://outline.gdshader" id="3_jtldb"]
+[ext_resource type="Script" uid="uid://b7al266qwt85p" path="res://scripts/hearts.gd" id="5_3mrxu"]
+[ext_resource type="PackedScene" uid="uid://di34afw5lj7sb" path="res://models/lever.glb" id="6_cp117"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_50v30"]
 render_priority = 0
@@ -59,6 +61,16 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_agowh")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_jtldb"]
+size = Vector3(7.1, 3.5, 3.6815429)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cp117"]
+albedo_color = Color(0.3065509, 0.30655092, 0.3065509, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4clw4"]
+material = SubResource("StandardMaterial3D_cp117")
+size = Vector3(0.11, 0.1, 0.38)
+
 [node name="car" unique_id=1126422667 node_paths=PackedStringArray("camera", "arm", "wheel") instance=ExtResource("1_c35m8")]
 script = ExtResource("2_50v30")
 camera = NodePath("Camera3D")
@@ -83,3 +95,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.9, 0.9)
 [node name="SteeringWheel" type="MeshInstance3D" parent="." index="3" unique_id=745519842]
 transform = Transform3D(0.05226934, 0.9985348, 0.01400549, -0.96451056, 0.05411315, -0.25843984, -0.25881907, 1.4901161e-08, 0.9659258, -2.226214, 1.1579419, 1.0715009)
 mesh = SubResource("ArrayMesh_50v30")
+
+[node name="hitbox" type="Area3D" parent="." index="4" unique_id=919877017]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="hitbox" index="0" unique_id=2097468002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5499998, 1.25, 0.1592285)
+shape = SubResource("BoxShape3D_jtldb")
+
+[node name="Hearts" type="Node3D" parent="." index="5" unique_id=1633826841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 3, -0.1)
+script = ExtResource("5_3mrxu")
+
+[node name="lever" parent="." index="6" unique_id=1490257464 instance=ExtResource("6_cp117")]
+transform = Transform3D(0.9811378, -0.19330972, 0, 0.19330972, 0.9811378, 0, 0, 0, 1, -2.3200908, 1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="7" unique_id=1341840727]
+transform = Transform3D(0.9811378, -0.19330972, 0, 0.19330972, 0.9811378, 0, 0, 0, 1, -2.3461323, 1.0153668, 0)
+mesh = SubResource("BoxMesh_4clw4")
+
+[connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]

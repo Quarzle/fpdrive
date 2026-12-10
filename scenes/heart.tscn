@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://b5mxk8j3x32tg"]
+
+[ext_resource type="PackedScene" uid="uid://ckcc4wyn45m2k" path="res://models/heart.glb" id="1_v30as"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jmd42"]
+bounce = 0.5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jtldb"]
+radius = 0.05
+height = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jmd42"]
+top_radius = 0.01
+bottom_radius = 0.008
+height = 0.78
+radial_segments = 6
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ycbwg"]
+points = PackedVector3Array(0.08860688, 0.01, 0, 0.050532423, 0.01, 0.04574941, 0.08860688, -0.01, 0, 0.050532423, 0.01, -0.04576306, 0.038266197, 0.01, 0.05740861, 0.050532423, -0.01, 0.04574941, 0.050532423, -0.01, -0.04576306, 0.038266197, 0.01, -0.057422265, 0.0049437378, 0.01, 0.069736786, 0.038266197, -0.01, 0.05740861, 0.038266197, -0.01, -0.057422265, 0.0049437378, 0.01, -0.069736786, 0.0049437378, -0.01, 0.069736786, -0.01735317, 0.01, 0.06442598, 0.0049437378, -0.01, -0.069736786, -0.01735317, 0.01, -0.06443963, -0.01735317, -0.01, 0.06442598, -0.0309654, 0.01, 0.03949658, -0.01735317, -0.01, -0.06443963, -0.0309654, 0.01, -0.03951023, -0.0309654, -0.01, 0.03949658, -0.0309654, -0.01, -0.03951023)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jtldb"]
+radius = 0.1
+
+[node name="Heart" type="Node3D" unique_id=532927160]
+
+[node name="PinJoint3D" type="PinJoint3D" parent="." unique_id=1685958417]
+node_a = NodePath("../DecoHolder")
+node_b = NodePath("../HeartBody")
+
+[node name="HeartBody" type="RigidBody3D" parent="." unique_id=1120538940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5264086, 0)
+collision_layer = 2
+collision_mask = 2
+mass = 0.2
+physics_material_override = SubResource("PhysicsMaterial_jmd42")
+gravity_scale = 1.2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="HeartBody" unique_id=512406639]
+visible = false
+mesh = SubResource("CapsuleMesh_jtldb")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="HeartBody" unique_id=1398839788]
+transform = Transform3D(1, 0, 0, 0, 0.8680165, 0, 0, 0, 1, 0, 0.39744025, 0)
+mesh = SubResource("CylinderMesh_jmd42")
+
+[node name="heart" parent="HeartBody" unique_id=521757952 instance=ExtResource("1_v30as")]
+transform = Transform3D(7.649493e-08, -1.75, 1.5298986e-07, -1.75, -7.649493e-08, -6.1762826e-22, 6.6873997e-15, -1.5298986e-07, -1.75, 0, 0.10098487, 0)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="HeartBody" unique_id=1595167424]
+transform = Transform3D(7.649493e-08, -1.75, 1.5298986e-07, -1.75, -7.649493e-08, -6.1762826e-22, 6.6873997e-15, -1.5298986e-07, -1.75, 0, 0.101741195, 0)
+shape = SubResource("ConvexPolygonShape3D_ycbwg")
+
+[node name="DecoHolder" type="StaticBody3D" parent="." unique_id=1190811110]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DecoHolder" unique_id=785144772]
+shape = SubResource("SphereShape3D_jtldb")

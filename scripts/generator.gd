@@ -10,6 +10,9 @@ var speed := 35.0
 var distance := 0.0
 var previous_step := 0
 
+var passive_energy_gain_checker = 0
+var segments_per_energy_gain = 5
+
 func _ready() -> void:
 	for i in range(SEGMENT_COUNT):
 		var segment := road_segment.instantiate() as Node3D
@@ -25,8 +28,16 @@ func _physics_process(delta: float) -> void:
 		segments.push_back(recycled)
 		recycled.regenerate()
 
+
 	previous_step = current_step
 
 	var offset := fposmod(distance, SEGMENT_LENGTH)
 	for i in range(segments.size()):
 		segments[i].position.x = offset - i * SEGMENT_LENGTH
+
+	if current_step % segments_per_energy_gain == 0:
+		passive_energy_gain_checker = 0
+	
+	if current_step % segments_per_energy_gain == segments_per_energy_gain - 1 && passive_energy_gain_checker == 0:
+		passive_energy_gain_checker = 1
+		UI.gain_energy(1)

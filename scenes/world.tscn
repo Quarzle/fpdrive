@@ -3,8 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://cjoowfd6fujxy" path="res://scenes/car.tscn" id="1_nnsk1"]
 [ext_resource type="Script" uid="uid://b4nphi0sfocvx" path="res://scripts/generator.gd" id="3_4wyf3"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rwgxs"]
+albedo_color = Color(1.4439225e-06, 0.6993684, 0.3881529, 1)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_rwgxs"]
-size = Vector2(200, 200)
+material = SubResource("StandardMaterial3D_rwgxs")
+size = Vector2(300, 350)
 
 [node name="World" type="Node3D" unique_id=1385867362]
 
@@ -14,5 +18,5 @@ size = Vector2(200, 200)
 script = ExtResource("3_4wyf3")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=591206110]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, -0.6, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78, -0.6, 0)
 mesh = SubResource("PlaneMesh_rwgxs")

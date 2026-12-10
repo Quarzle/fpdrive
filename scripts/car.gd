@@ -19,6 +19,7 @@ var steering_wheel_hand_angle_start := 0.0
 var steering_wheel_rotation_offset = 0
 var velocity = Vector3(0, 0, 0)
 
+var control_timer := 0.0
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
@@ -120,10 +121,45 @@ func get_valid_plane_hit(
 
 
 func _physics_process(delta: float) -> void:
-	velocity.z += (wheel.rotation.x - (PI/12)) * steer_speed
+	for heart in $Hearts.get_children():
+		heart.get_node("HeartBody").linear_velocity.z -= velocity.z * delta * randf_range(0.08, 0.2)
+
+	control_timer -= delta
+	if control_timer < 0:
+		velocity.z += (wheel.rotation.x - (PI/12)) * steer_speed
 
 	position += velocity * delta
+
 	if abs(position.z) > road_width:
 		position -= velocity * delta
-	velocity *= 0.9
-	rotation.y = velocity.z * 0.01
+
+	if control_timer < 0:
+		velocity *= 0.9
+	else:
+		velocity *= 0.99
+
+	if control_timer < 0:
+		rotation.y = velocity.z * 0.01
+	else:
+		rotation.y = lerp(rotation.y, velocity.z * 0.01, 0.3)
+
+
+func _on_hitbox_area_entered(area: Area3D) -> void:
+	if area.is_in_group("damager"):
+		for string in area.get_groups():
+			match string:
+				"lvl2":
+					$Hearts.remove_health(1)
+				_:
+					pass
+		if $Hearts.health <= 0:
+			die()
+		if area.is_in_group("push_left"):
+			velocity.z = 25
+			control_timer = 0.5
+		if area.is_in_group("push_right"):
+			velocity.z = -25
+			control_timer = 0.5
+
+func die():
+	get_tree().reload_current_scene.call_deferred()

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://knfmyya5ibjb"]
+
+[ext_resource type="PackedScene" uid="uid://4624p8a1nlyg" path="res://models/oil.glb" id="1_8ywik"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ywik"]
+size = Vector3(13.617737, 2.9638672, 13.753174)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dccy7"]
+size = Vector3(5.909523, 2.9638672, 8.09491)
+
+[node name="oil" unique_id=1573705739 instance=ExtResource("1_8ywik")]
+
+[node name="Area3D" type="Area3D" parent="." index="2" unique_id=1280645425 groups=["damager", "lvl2", "push_right"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1917568354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.371246, 0.25439453, 7.324423)
+shape = SubResource("BoxShape3D_8ywik")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" index="1" unique_id=1959157824]
+transform = Transform3D(0.7914476, 0, -0.61123705, 0, 1, 0, 0.61123705, 0, 0.7914476, -41.089245, 0.25439453, -0.46853757)
+shape = SubResource("BoxShape3D_dccy7")

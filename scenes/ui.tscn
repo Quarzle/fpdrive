@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://b4lponyqq6wpc"]
+
+[ext_resource type="Texture2D" uid="uid://cyexh8oij65b7" path="res://textures/battery_empty.png" id="1_nt7q6"]
+[ext_resource type="Script" uid="uid://b5yi2k25g4w04" path="res://scripts/energy_display.gd" id="1_x4jx1"]
+[ext_resource type="Script" uid="uid://bxede7t6sbmyy" path="res://scripts/ui.gd" id="1_yev5y"]
+
+[node name="UI" type="Control" unique_id=1418718200 node_paths=PackedStringArray("energy_display")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yev5y")
+energy_display = NodePath("Panel/EnergyDisplay")
+
+[node name="Panel" type="Panel" parent="." unique_id=997856860]
+custom_minimum_size = Vector2(500, 22.34)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="EnergyDisplay" type="HBoxContainer" parent="Panel" unique_id=2044507415]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 7
+script = ExtResource("1_x4jx1")
+
+[node name="TextureRect" type="TextureRect" parent="Panel/EnergyDisplay" unique_id=598200346]
+layout_mode = 2
+texture = ExtResource("1_nt7q6")
+expand_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="Panel/EnergyDisplay" unique_id=1178173506]
+layout_mode = 2
+texture = ExtResource("1_nt7q6")
+expand_mode = 3
+
+[node name="TextureRect3" type="TextureRect" parent="Panel/EnergyDisplay" unique_id=1145999515]
+layout_mode = 2
+texture = ExtResource("1_nt7q6")
+expand_mode = 3
+
+[node name="TextureRect4" type="TextureRect" parent="Panel/EnergyDisplay" unique_id=1341044446]
+layout_mode = 2
+texture = ExtResource("1_nt7q6")
+expand_mode = 3
+
+[node name="TextureRect5" type="TextureRect" parent="Panel/EnergyDisplay" unique_id=1169210635]
+layout_mode = 2
+texture = ExtResource("1_nt7q6")
+expand_mode = 3
+
+[node name="TextureRect6" type="TextureRect" parent="Panel/EnergyDisplay" unique_id=1946544941]
+layout_mode = 2
+texture = ExtResource("1_nt7q6")
+expand_mode = 3
+
+[node name="TextureRect7" type="TextureRect" parent="Panel/EnergyDisplay" unique_id=756367124]
+layout_mode = 2
+texture = ExtResource("1_nt7q6")
+expand_mode = 3
+
+[node name="TextureRect8" type="TextureRect" parent="Panel/EnergyDisplay" unique_id=1355280307]
+layout_mode = 2
+texture = ExtResource("1_nt7q6")
+expand_mode = 3
+
+[node name="TextureRect9" type="TextureRect" parent="Panel/EnergyDisplay" unique_id=1419310182]
+layout_mode = 2
+texture = ExtResource("1_nt7q6")
+expand_mode = 3
+
+[node name="TextureRect10" type="TextureRect" parent="Panel/EnergyDisplay" unique_id=1877808552]
+layout_mode = 2
+texture = ExtResource("1_nt7q6")
+expand_mode = 3
+
+[node name="TextureRect11" type="TextureRect" parent="Panel/EnergyDisplay" unique_id=1433360077]
+layout_mode = 2
+texture = ExtResource("1_nt7q6")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=804213365]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
