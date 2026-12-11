@@ -4,6 +4,11 @@
 [ext_resource type="Script" uid="uid://b5yi2k25g4w04" path="res://scripts/energy_display.gd" id="1_x4jx1"]
 [ext_resource type="Script" uid="uid://bxede7t6sbmyy" path="res://scripts/ui.gd" id="1_yev5y"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_yev5y"]
+font_size = 32
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
 [node name="UI" type="Control" unique_id=1418718200 node_paths=PackedStringArray("energy_display")]
 layout_mode = 3
 anchors_preset = 15
@@ -120,3 +125,10 @@ bbcode_enabled = true
 text = "[wave]Select an upgrade[/wave]"
 fit_content = true
 horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1188398668]
+layout_mode = 1
+offset_right = 113.0
+offset_bottom = 45.0
+text = "Score: -"
+label_settings = SubResource("LabelSettings_yev5y")

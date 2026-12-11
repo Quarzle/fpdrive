@@ -89,6 +89,7 @@ near = 0.001
 [node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" index="0" unique_id=1416349197]
 
 [node name="PostProcess" type="MeshInstance3D" parent="Camera3D" index="1" unique_id=2008899636]
+transform = Transform3D(1, -1.7366835e-09, 3.4514613e-11, 1.7366835e-09, 0.9992104, -0.039730687, 3.4514613e-11, 0.039730687, 0.9992104, 0, 0, 0)
 mesh = SubResource("QuadMesh_jtldb")
 
 [node name="Arm" parent="." index="2" unique_id=393830721 instance=ExtResource("2_qt2eu")]

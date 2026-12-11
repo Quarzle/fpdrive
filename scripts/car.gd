@@ -27,6 +27,7 @@ var targeting_buttons = true
 var vincible = true
 
 func _ready() -> void:
+	SystemBridge.car = self
 	camera.fov = 75.0
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 
@@ -184,6 +185,7 @@ func die():
 
 
 func ascend():
+	SystemBridge.generator.speed += 10
 	camera.fov = 75
 	vincible = false
 	for i in range(25):

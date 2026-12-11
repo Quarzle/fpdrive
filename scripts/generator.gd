@@ -17,6 +17,7 @@ var passive_energy_gain_checker = 0
 var segments_per_energy_gain = 4
 
 func _ready() -> void:
+	SystemBridge.generator = self
 	for i in range(SEGMENT_COUNT):
 		var segment := road_segment.instantiate() as Node3D
 		add_child(segment)
@@ -25,7 +26,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# print(speed)
 	distance += speed * delta
-	score += speed * delta
+	if SystemBridge.car.vincible:
+		score += speed * delta
+		UI.get_node("ScoreLabel").text = "Score: "+str(int(score*1))
 	speed += accel * delta
 
 	var current_step := floori(distance / SEGMENT_LENGTH)
