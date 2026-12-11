@@ -8,6 +8,7 @@ var steer_speed = 3
 @export var camera: Camera3D
 @export var arm: Arm
 @export var wheel: Node3D
+@export var lever: Node3D
 
 @export var wheel_x: float = -2.25
 @export var dashboard_y: float = 0.85
@@ -23,7 +24,10 @@ var control_timer := 0.0
 
 var targeting_buttons = true
 
+var vincible = true
+
 func _ready() -> void:
+	camera.fov = 75.0
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 
 
@@ -104,14 +108,24 @@ func _process(delta: float) -> void:
 	else:
 		arm.quaternion = arm.quaternion.slerp(Quaternion.IDENTITY, 0.4)
 		wheel.rotation.x = ((wheel.rotation.x - wheel_neutral) * 0.95) + wheel_neutral
+	
+	if lever.global_position.distance_squared_to(arm.global_position) < 0.15:
+		if Input.is_action_pressed("Press"):
+			lever.rotation.z = 3 * (arm.position.y) - 3.55
+		else:
+			lever.rotation.z = lerp_angle(lever.rotation.z, 0, 0.3)
+	else:
+		lever.rotation.z = lerp_angle(lever.rotation.z, 0, 0.3)
+	if lever.rotation.z < -1.0 && vincible:
+		if !UI.attempt_leap():
+			$EnergyAlert.blink(3)
+		else:
+			ascend()
+		# print("Activate!")
 
 
-func get_valid_plane_hit(
-		plane: Plane,
-		ray_origin: Vector3,
-		ray_dir: Vector3
-) -> Variant:
-	var hit: Variant = plane.intersects_ray(ray_origin, ray_dir)
+func get_valid_plane_hit(plane: Plane, ray_origin: Vector3, ray_dir: Vector3):
+	var hit = plane.intersects_ray(ray_origin, ray_dir)
 
 	if hit == null:
 		return null
@@ -122,10 +136,9 @@ func get_valid_plane_hit(
 	return hit
 
 
-
 func _physics_process(delta: float) -> void:
 	for heart in $Hearts.get_children():
-		heart.get_node("HeartBody").linear_velocity.z -= velocity.z * delta * randf_range(0.08, 0.2)
+		heart.get_node("HeartBody").linear_velocity.z -= velocity.z * delta * 0.15
 
 	control_timer -= delta
 	if control_timer < 0:
@@ -148,7 +161,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_hitbox_area_entered(area: Area3D) -> void:
-	if area.is_in_group("damager"):
+	if area.is_in_group("damager") && vincible:
 		for string in area.get_groups():
 			match string:
 				"lvl2":
@@ -164,6 +177,23 @@ func _on_hitbox_area_entered(area: Area3D) -> void:
 			velocity.z = -25
 			control_timer = 0.5
 
+
 func die():
 	UI.reset()
 	get_tree().reload_current_scene.call_deferred()
+
+
+func ascend():
+	camera.fov = 75
+	vincible = false
+	for i in range(25):
+		camera.fov += 4
+		await get_tree().create_timer(0.01).timeout
+
+
+func descend():
+	for i in range(25):
+		camera.fov -= 4
+		await get_tree().create_timer(0.01).timeout
+	camera.fov = 75
+	vincible = true

@@ -6,6 +6,7 @@
 [ext_resource type="Shader" uid="uid://bakkpdodvmrjv" path="res://outline.gdshader" id="3_jtldb"]
 [ext_resource type="Script" uid="uid://b7al266qwt85p" path="res://scripts/hearts.gd" id="5_3mrxu"]
 [ext_resource type="PackedScene" uid="uid://di34afw5lj7sb" path="res://models/lever.glb" id="6_cp117"]
+[ext_resource type="Script" uid="uid://bdq6b4k3xlthp" path="res://scripts/world_space_ui.gd" id="7_4clw4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_50v30"]
 render_priority = 0
@@ -71,11 +72,12 @@ albedo_color = Color(0.3065509, 0.30655092, 0.3065509, 1)
 material = SubResource("StandardMaterial3D_cp117")
 size = Vector3(0.11, 0.1, 0.38)
 
-[node name="car" unique_id=1126422667 node_paths=PackedStringArray("camera", "arm", "wheel") instance=ExtResource("1_c35m8")]
+[node name="car" unique_id=1126422667 node_paths=PackedStringArray("camera", "arm", "wheel", "lever") instance=ExtResource("1_c35m8")]
 script = ExtResource("2_50v30")
 camera = NodePath("Camera3D")
 arm = NodePath("Arm")
 wheel = NodePath("SteeringWheel")
+lever = NodePath("lever")
 
 [node name="Car" parent="." index="0" unique_id=906622384]
 transform = Transform3D(2, 0, 0, 0, 0.05, 0, 0, 0, 2.2, 0, 3, 0)
@@ -112,5 +114,12 @@ transform = Transform3D(0.9811378, -0.19330972, 0, 0.19330972, 0.9811378, 0, 0, 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="7" unique_id=1341840727]
 transform = Transform3D(0.9811378, -0.19330972, 0, 0.19330972, 0.9811378, 0, 0, 0, 1, -2.3461323, 1.0153668, 0)
 mesh = SubResource("BoxMesh_4clw4")
+
+[node name="EnergyAlert" type="Label3D" parent="." index="8" unique_id=369895791]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9, 1.3999999, 0)
+pixel_size = 0.0035
+modulate = Color(0.85490197, 0.33333334, 0.2509804, 1)
+text = "Not enough energy!"
+script = ExtResource("7_4clw4")
 
 [connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]

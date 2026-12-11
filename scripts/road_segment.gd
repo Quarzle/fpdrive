@@ -1,10 +1,14 @@
 extends Node3D
 
 const obstacles = [
-	{"weight": 4, "scene": null},
-	{"weight": 5, "scene": preload("uid://d31pklmkda7r0")}, # rocks_1.tscn
-	{"weight": 3, "scene": preload("uid://knfmyya5ibjb")}, # oil.tscn
-	{"weight": 100, "scene": preload("uid://b7y2bwb3cyor3")}, # ufo.tscn
+	{"weight": 8, "scene": null},
+	{"weight": 13, "scene": preload("uid://d31pklmkda7r0")}, # rocks_1.tscn
+	{"weight": 9, "scene": preload("uid://ccnlox5basiu3")}, # rocks_2.tscn
+	{"weight": 5, "scene": preload("uid://cxv72ktph5w78")}, # rocks_3.tscn
+	{"weight": 7, "scene": preload("uid://knfmyya5ibjb")}, # oil.tscn
+	{"weight": 2, "scene": preload("uid://b7y2bwb3cyor3")}, # ufo.tscn
+	{"weight": 3, "scene": preload("uid://c7b5gtxlhlvtb")}, # cog_to_left.tscn
+	{"weight": 3, "scene": preload("uid://cd5g2yi0agxra")}, # cog_to_right.tscn
 ]
 
 var obs_node = null

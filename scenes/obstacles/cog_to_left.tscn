@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c7b5gtxlhlvtb"]
+
+[ext_resource type="PackedScene" uid="uid://du1euftaldpgq" path="res://models/cog.glb" id="1_ch1q7"]
+[ext_resource type="Script" uid="uid://cd3ba2howvcgn" path="res://scripts/bigcog.gd" id="2_umbn8"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_umbn8"]
+radius = 9.3984375
+
+[node name="CogToLeft" unique_id=131379267 instance=ExtResource("1_ch1q7")]
+
+[node name="Bigcog" parent="." index="0" unique_id=1834437084]
+transform = Transform3D(5.9604645e-08, 1, 0, -0.9914448, 5.9604645e-08, -0.13052624, -0.13052624, 0, 0.9914448, -49, 8.7, -57)
+script = ExtResource("2_umbn8")
+
+[node name="Area3D" type="Area3D" parent="Bigcog" index="0" unique_id=1848312876 groups=["damager", "lvl2", "push_left"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bigcog/Area3D" index="0" unique_id=1791561398]
+transform = Transform3D(1.000003, 0, -7.4505806e-08, -8.272272e-13, 1, 4.440892e-15, 7.4505806e-08, 0, 1.000003, 0, 0, 0)
+shape = SubResource("CylinderShape3D_umbn8")

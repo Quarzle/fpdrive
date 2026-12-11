@@ -7,12 +7,14 @@ var road_segment = load("uid://ba5k6mh6vu0ip") # scenes/road_segment.tscn
 
 var segments: Array[Node3D] = []
 var speed := 35.0
-var accel := 0.15
+var accel := 0.2
 var distance := 0.0
 var previous_step := 0
 
+var score = 0
+
 var passive_energy_gain_checker = 0
-var segments_per_energy_gain = 5
+var segments_per_energy_gain = 4
 
 func _ready() -> void:
 	for i in range(SEGMENT_COUNT):
@@ -23,6 +25,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# print(speed)
 	distance += speed * delta
+	score += speed * delta
 	speed += accel * delta
 
 	var current_step := floori(distance / SEGMENT_LENGTH)
