@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://c6b7pvsx4skjt"]
 
-[ext_resource type="Texture2D" uid="uid://bkcsg57dbv6o7" path="res://icon.svg" id="1_8vsy1"]
 [ext_resource type="Script" uid="uid://n1pt7m6xa447" path="res://scripts/powerup.gd" id="1_ih772"]
 
 [node name="Powerup" type="Control" unique_id=1901802101]
@@ -22,14 +21,14 @@ mouse_default_cursor_shape = 2
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("1_8vsy1")
+expand_mode = 3
 stretch_mode = 5
 
 [node name="Label" type="RichTextLabel" parent="VBoxContainer" unique_id=1344796571]
 layout_mode = 2
 mouse_filter = 2
 bbcode_enabled = true
-text = "Placeholder item textfgrgsdgwsfdssdfgkuhbsdfghyibulkasdfabhkuj yln asdfzakuhbjgasdfhukjb lorem lorem lorem lor"
+text = "No powerups left!"
 fit_content = true
 horizontal_alignment = 1
 

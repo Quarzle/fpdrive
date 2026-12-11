@@ -24,6 +24,7 @@ var control_timer := 0.0
 
 var targeting_buttons = true
 
+var barrier_hits_left = 0
 var vincible = true
 
 func _ready() -> void:
@@ -141,9 +142,16 @@ func _physics_process(delta: float) -> void:
 	for heart in $Hearts.get_children():
 		heart.get_node("HeartBody").linear_velocity.z -= velocity.z * delta * 0.15
 
+	var handling_mult = 1
+	if UI.has_powerup("Oil"):
+		handling_mult *= 1.25
+	if UI.has_powerup("Tungsten Cube"):
+		handling_mult *= 0.75
+	
+
 	control_timer -= delta
 	if control_timer < 0:
-		velocity.z += (wheel.rotation.x - (PI/12)) * steer_speed
+		velocity.z += (wheel.rotation.x - (PI/12)) * steer_speed * handling_mult
 
 	position += velocity * delta
 
@@ -163,6 +171,18 @@ func _physics_process(delta: float) -> void:
 
 func _on_hitbox_area_entered(area: Area3D) -> void:
 	if area.is_in_group("damager") && vincible:
+
+		if area.is_in_group("push_left"):
+			velocity.z = 25
+			control_timer = 0.5
+		if area.is_in_group("push_right"):
+			velocity.z = -25
+			control_timer = 0.5
+
+		if barrier_hits_left > 0:
+			barrier_hits_left -= 1
+			return
+		
 		for string in area.get_groups():
 			match string:
 				"lvl2":
@@ -170,13 +190,7 @@ func _on_hitbox_area_entered(area: Area3D) -> void:
 				_:
 					pass
 		if $Hearts.health <= 0:
-			die()
-		if area.is_in_group("push_left"):
-			velocity.z = 25
-			control_timer = 0.5
-		if area.is_in_group("push_right"):
-			velocity.z = -25
-			control_timer = 0.5
+			die()		
 
 
 func die():
@@ -185,6 +199,7 @@ func die():
 
 
 func ascend():
+	barrier_hits_left = 0
 	SystemBridge.generator.speed += 5
 	camera.fov = 75
 	vincible = false
@@ -193,6 +208,8 @@ func ascend():
 		camera.fov += 4
 		await get_tree().create_timer(0.01).timeout
 	position.z = 0
+	if $Hearts.health < 5:
+		$Hearts.add_health(1)
 
 
 func descend():
@@ -204,3 +221,5 @@ func descend():
 		await get_tree().create_timer(0.01).timeout
 	camera.fov = 75
 	vincible = true
+	if UI.has_powerup("Tungsten Cube"):
+		barrier_hits_left += 1

@@ -3,10 +3,12 @@ extends Control
 var powerup = null
 var mouse_inside = false
 
+var chosen = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if !powerup:
-		print("!!!")
+		print("No powerup provided")
 		return
 	$VBoxContainer/TextureRect.texture = powerup["texture"]
 	$VBoxContainer/Label.text = "[b]" + powerup["name"] + "[/b] \n" + powerup["text"]
@@ -16,6 +18,7 @@ func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Press") && mouse_inside:
 		$VBoxContainer.hide()
 		UI.chosen_powerups.append(powerup)
+		chosen = true
 		UI.descend()
 
 

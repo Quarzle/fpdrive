@@ -7,7 +7,7 @@ var road_segment = load("uid://ba5k6mh6vu0ip") # scenes/road_segment.tscn
 
 var segments: Array[Node3D] = []
 var speed := 35.0
-var accel := 0.2
+var accel := 0.15
 var distance := 0.0
 var previous_step := 0
 
@@ -26,9 +26,14 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	# print(speed)
-	distance += speed * delta
+
+	var speed_additions = 0
+	if UI.has_powerup("Oil"):
+		speed_additions += 6
+	distance += (speed + speed_additions) * delta
+
 	if SystemBridge.car.vincible:
-		score += speed * delta
+		score += (speed + speed_additions) * delta
 		UI.get_node("ScoreLabel").text = "Score: "+str(int(score*1))
 		speed += accel * delta
 

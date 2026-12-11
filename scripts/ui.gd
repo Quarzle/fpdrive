@@ -3,7 +3,7 @@ extends Control
 enum PowerupType {
 	PASSIVE,
 	ACTIVATED,
-	SINGLE_USE,
+	INSTANT,
 }
 
 const POWERUPS = [
@@ -11,7 +11,19 @@ const POWERUPS = [
 		"name": "Tungsten Cube",
 	 	"type": PowerupType.PASSIVE, 
 		"text": "Reduces handling but the first instance of damage is ignored on each level",
-		"texture": preload("res://icon.svg")
+		"texture": preload("uid://b6wj4sgp8hvbl")
+	},
+	{
+		"name": "Robot Pancake",
+	 	"type": PowerupType.INSTANT, 
+		"text": "Gain 2 HP",
+		"texture": preload("uid://co66ur8s1xpta")
+	},
+	{
+		"name": "Oil",
+	 	"type": PowerupType.PASSIVE, 
+		"text": "Increase handling and speed",
+		"texture": preload("uid://owc8jhctkjwf")
 	},
 ]
 
@@ -77,11 +89,16 @@ func descend():
 	blocker.modulate.a = 1
 	blocker.mouse_filter = Control.MOUSE_FILTER_PASS
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+
+	apply_instant_powerups()
+
 	for i in range(25):
 		await get_tree().create_timer(0.015).timeout
 		blocker.modulate.a -= 1/25.0
 
 	for kid in blocker.get_node("HBoxContainer").get_children():
+		if !kid.chosen:
+			powerups_left.append(kid.powerup)
 		kid.queue_free()
 
 
@@ -92,3 +109,21 @@ func create_powerups():
 		instance.powerup = powerups_left.pop_back()
 		# instance.get_node("VBoxContainer/Label").text = "Placeholder"
 		blocker.get_node("HBoxContainer").add_child(instance)
+
+
+func apply_instant_powerups():
+	var new_list = []
+	for powerup in chosen_powerups:
+		if powerup["type"] == PowerupType.INSTANT:
+			if powerup["name"] == "Robot Pancake":
+				SystemBridge.car.get_node("Hearts").add_health(2)
+		else:
+			new_list.append(powerup)
+	chosen_powerups = new_list
+				
+
+func has_powerup(p_name):
+	for powerup in chosen_powerups:
+		if powerup["name"] == p_name:
+			return true
+	return false
