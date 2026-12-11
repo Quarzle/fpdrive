@@ -21,6 +21,8 @@ fog_mode = 1
 fog_light_color = Color(0.6627451, 0.67058825, 0.6862745, 1)
 fog_density = 1.0
 fog_sky_affect = 0.0
+fog_depth_begin = 20.0
+fog_depth_end = 200.0
 adjustment_enabled = true
 
 [node name="Master" type="Control" unique_id=333255751]

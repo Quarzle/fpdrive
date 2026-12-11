@@ -3,11 +3,24 @@
 [ext_resource type="Texture2D" uid="uid://cyexh8oij65b7" path="res://textures/battery_empty.png" id="1_nt7q6"]
 [ext_resource type="Script" uid="uid://b5yi2k25g4w04" path="res://scripts/energy_display.gd" id="1_x4jx1"]
 [ext_resource type="Script" uid="uid://bxede7t6sbmyy" path="res://scripts/ui.gd" id="1_yev5y"]
+[ext_resource type="AudioStream" uid="uid://dqeuyhrpwwulu" path="res://audio/power_up.wav" id="4_gdt2y"]
+[ext_resource type="AudioStream" uid="uid://uo0pq2q7jp2g" path="res://audio/collect.ogg" id="5_wm3ai"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_yev5y"]
 font_size = 32
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gdt2y"]
+font_size = 32
+font_color = Color(1, 0.9843137, 1, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8dubc"]
+random_pitch = 1.1192249
+streams_count = 1
+stream_0/stream = ExtResource("5_wm3ai")
 
 [node name="UI" type="Control" unique_id=1418718200 node_paths=PackedStringArray("energy_display")]
 layout_mode = 3
@@ -150,3 +163,23 @@ offset_right = 113.0
 offset_bottom = 45.0
 text = "Score: -"
 label_settings = SubResource("LabelSettings_yev5y")
+
+[node name="ScoreMultLabel" type="Label" parent="." unique_id=378068292]
+layout_mode = 1
+offset_top = 45.0
+offset_right = 113.0
+offset_bottom = 90.0
+text = "x1"
+label_settings = SubResource("LabelSettings_gdt2y")
+
+[node name="PowerUpSound" type="AudioStreamPlayer" parent="." unique_id=526287028]
+stream = ExtResource("4_gdt2y")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="EnergyGainSound" type="AudioStreamPlayer" parent="." unique_id=1247555772]
+stream = SubResource("AudioStreamRandomizer_8dubc")
+volume_db = -6.5
+pitch_scale = 0.95
+max_polyphony = 16
+bus = &"SFX"

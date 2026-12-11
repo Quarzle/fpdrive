@@ -19,17 +19,21 @@ var steer_speed = 3
 var steering_wheel_hand_angle_start := 0.0
 var steering_wheel_rotation_offset = 0
 var velocity = Vector3(0, 0, 0)
+var previous_direction = 0
+var squeal_ready: int = 0
 
 var control_timer := 0.0
 
 var targeting_buttons = true
 
 var barrier_hits_left = 0
+var invulnerability_period = 0
 var vincible = true
 
 func _ready() -> void:
 	SystemBridge.car = self
 	camera.fov = 75.0
+	$EngineSound.play()
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 
 
@@ -119,9 +123,12 @@ func _process(delta: float) -> void:
 	else:
 		lever.rotation.z = lerp_angle(lever.rotation.z, 0, 0.3)
 	if lever.rotation.z < -1.0 && vincible:
+		# $SwitchSound.play()
 		if !UI.attempt_leap():
+			$SwitchSound.play()
 			$EnergyAlert.blink(3)
 		else:
+			$EmpoweredSwitchSound.play()
 			ascend()
 		# print("Activate!")
 
@@ -139,19 +146,40 @@ func get_valid_plane_hit(plane: Plane, ray_origin: Vector3, ray_dir: Vector3):
 
 
 func _physics_process(delta: float) -> void:
+
+	invulnerability_period -= delta
+	control_timer -= delta
+
+
 	for heart in $Hearts.get_children():
 		heart.get_node("HeartBody").linear_velocity.z -= velocity.z * delta * 0.15
 
 	var handling_mult = 1
 	if UI.has_powerup("Oil"):
 		handling_mult *= 1.25
+	if UI.has_powerup("Backup Joystick"):
+		handling_mult *= 1.35
 	if UI.has_powerup("Tungsten Cube"):
-		handling_mult *= 0.75
+		handling_mult *= 0.8
+	handling_mult = clamp(handling_mult, 0.5, 1.75)
 	
+	var direction = (wheel.rotation.x - (PI/12)) * steer_speed * handling_mult
 
-	control_timer -= delta
 	if control_timer < 0:
-		velocity.z += (wheel.rotation.x - (PI/12)) * steer_speed * handling_mult
+		velocity.z += direction
+	
+	# Screech noises
+	if sign(direction) != sign(previous_direction) and direction != 0 and vincible:
+		if sign(direction) != sign(velocity.z):
+			if direction > 0:
+				squeal_ready = 1
+			else:
+				squeal_ready = -1
+	if squeal_ready != 0 and sign(velocity.z) == squeal_ready and vincible && abs(velocity.z) > 23.0:
+		$ScreechSound.play()
+		squeal_ready = 0
+
+	previous_direction = direction
 
 	position += velocity * delta
 
@@ -161,7 +189,7 @@ func _physics_process(delta: float) -> void:
 	if control_timer < 0:
 		velocity *= 0.9
 	else:
-		velocity *= 0.99
+		velocity *= 0.98
 
 	if control_timer < 0:
 		rotation.y = velocity.z * 0.01
@@ -170,23 +198,30 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_hitbox_area_entered(area: Area3D) -> void:
-	if area.is_in_group("damager") && vincible:
+	if area.is_in_group("damager") && vincible && invulnerability_period <= 0:
+		if UI.has_powerup("Regenerative Breaks"):
+			UI.gain_energy(1)
 
 		if area.is_in_group("push_left"):
-			velocity.z = 25
+			velocity.z = 21
 			control_timer = 0.5
 		if area.is_in_group("push_right"):
-			velocity.z = -25
+			velocity.z = -21
 			control_timer = 0.5
 
 		if barrier_hits_left > 0:
+			control_timer = 0.2
 			barrier_hits_left -= 1
+			invulnerability_period = 1.1
+			$BarrierSound.play()
 			return
 		
 		for string in area.get_groups():
 			match string:
 				"lvl2":
+					$CrashSound.play()
 					$Hearts.remove_health(1)
+					invulnerability_period = 0.2		
 				_:
 					pass
 		if $Hearts.health <= 0:
@@ -199,6 +234,7 @@ func die():
 
 
 func ascend():
+	SystemBridge.generator.score_level_mult_bonus += 0.2
 	barrier_hits_left = 0
 	SystemBridge.generator.speed += 5
 	camera.fov = 75
@@ -208,11 +244,13 @@ func ascend():
 		camera.fov += 4
 		await get_tree().create_timer(0.01).timeout
 	position.z = 0
+	$EngineSound.stop()
 	if $Hearts.health < 5:
 		$Hearts.add_health(1)
 
 
 func descend():
+	$EngineSound.play()
 	SystemBridge.generator.speed -= 5
 	position.z = 0
 	for i in range(25):

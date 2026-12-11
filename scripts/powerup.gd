@@ -24,8 +24,9 @@ func _input(_event: InputEvent) -> void:
 
 func _on_v_box_container_mouse_entered() -> void:
 	mouse_inside = true
+	$AudioStreamPlayer.play()
 	var tween := create_tween()
-	tween.tween_property($VBoxContainer, "scale", Vector2(1.05, 1.05), 0.2)
+	tween.tween_property($VBoxContainer, "scale", Vector2(1.1, 1.1), 0.2)
 
 
 func _on_v_box_container_mouse_exited() -> void:

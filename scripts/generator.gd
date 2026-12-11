@@ -6,12 +6,13 @@ const SEGMENT_COUNT := 4
 var road_segment = load("uid://ba5k6mh6vu0ip") # scenes/road_segment.tscn
 
 var segments: Array[Node3D] = []
-var speed := 35.0
-var accel := 0.15
+var speed := 27.0
+var accel := 0.12
 var distance := 0.0
 var previous_step := 0
 
 var score = 0
+var score_level_mult_bonus = 0
 
 var passive_energy_gain_checker = 0
 var segments_per_energy_gain = 3
@@ -32,8 +33,17 @@ func _physics_process(delta: float) -> void:
 		speed_additions += 6
 	distance += (speed + speed_additions) * delta
 
+	var score_mult = 1 + score_level_mult_bonus
+	if UI.has_powerup("Lucky Star"):
+		score_mult += 0.5
+
+	UI.get_node("ScoreMultLabel").text = "x"+str((score_mult*1))
+	var sets : LabelSettings = UI.get_node("ScoreMultLabel").label_settings
+	sets.font_color.r = 1 - ((score_mult-1)/5)
+	sets.font_color.b = 1 - ((score_mult-1)/5)
+
 	if SystemBridge.car.vincible:
-		score += (speed + speed_additions) * delta
+		score += (speed + speed_additions) * delta * score_mult
 		UI.get_node("ScoreLabel").text = "Score: "+str(int(score*1))
 		speed += accel * delta
 

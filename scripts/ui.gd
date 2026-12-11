@@ -20,10 +20,34 @@ const POWERUPS = [
 		"texture": preload("uid://co66ur8s1xpta")
 	},
 	{
+		"name": "Robot Pancake",
+	 	"type": PowerupType.INSTANT, 
+		"text": "Gain 2 HP",
+		"texture": preload("uid://co66ur8s1xpta")
+	},
+	{
 		"name": "Oil",
 	 	"type": PowerupType.PASSIVE, 
 		"text": "Increase handling and speed",
 		"texture": preload("uid://owc8jhctkjwf")
+	},
+	{
+		"name": "Lucky Star",
+	 	"type": PowerupType.PASSIVE, 
+		"text": "Gain 50% more score",
+		"texture": preload("uid://ducrckur87dyd")
+	},
+	{
+		"name": "Regenerative Breaks",
+	 	"type": PowerupType.PASSIVE, 
+		"text": "Taking damage grants 1 energy",
+		"texture": preload("uid://bl4b34iq20dau")
+	},
+	{
+		"name": "Backup Joystick",
+	 	"type": PowerupType.PASSIVE, 
+		"text": "Massively increases car handling",
+		"texture": preload("uid://ct4i4ex2qfwi1")
 	},
 ]
 
@@ -46,6 +70,7 @@ func _ready() -> void:
 
 
 func gain_energy(amount):
+	$EnergyGainSound.play()
 	energy += amount
 	energy_display.set_energy(energy)
 
@@ -85,6 +110,7 @@ func ascend():
 
 
 func descend():
+	$PowerUpSound.play()
 	SystemBridge.car.descend()
 	blocker.modulate.a = 1
 	blocker.mouse_filter = Control.MOUSE_FILTER_PASS

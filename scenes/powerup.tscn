@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://c6b7pvsx4skjt"]
 
 [ext_resource type="Script" uid="uid://n1pt7m6xa447" path="res://scripts/powerup.gd" id="1_ih772"]
+[ext_resource type="AudioStream" uid="uid://ccan36jowgly7" path="res://audio/dit.wav" id="2_ih772"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ih772"]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("2_ih772")
 
 [node name="Powerup" type="Control" unique_id=1901802101]
 layout_mode = 3
@@ -31,6 +37,12 @@ bbcode_enabled = true
 text = "No powerups left!"
 fit_content = true
 horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1864002583]
+stream = SubResource("AudioStreamRandomizer_ih772")
+volume_db = -10.0
+max_polyphony = 4
+bus = &"SFX"
 
 [connection signal="mouse_entered" from="VBoxContainer" to="." method="_on_v_box_container_mouse_entered"]
 [connection signal="mouse_exited" from="VBoxContainer" to="." method="_on_v_box_container_mouse_exited"]
