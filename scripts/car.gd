@@ -185,16 +185,21 @@ func die():
 
 
 func ascend():
-	SystemBridge.generator.speed += 10
+	SystemBridge.generator.speed += 5
 	camera.fov = 75
 	vincible = false
 	for i in range(25):
+		SystemBridge.generator.speed += 2
 		camera.fov += 4
 		await get_tree().create_timer(0.01).timeout
+	position.z = 0
 
 
 func descend():
+	SystemBridge.generator.speed -= 5
+	position.z = 0
 	for i in range(25):
+		SystemBridge.generator.speed -= 2
 		camera.fov -= 4
 		await get_tree().create_timer(0.01).timeout
 	camera.fov = 75

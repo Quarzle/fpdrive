@@ -29,6 +29,8 @@ func regenerate():
 
 
 func pick_obstacle():
+	if !SystemBridge.car.vincible:
+		return null
 	var total_weight = 0
 	for obstacle in obstacles:
 		total_weight += obstacle["weight"]

@@ -1,11 +1,35 @@
 extends Control
 
+enum PowerupType {
+	PASSIVE,
+	ACTIVATED,
+	SINGLE_USE,
+}
+
+const POWERUPS = [
+	{
+		"name": "Tungsten Cube",
+	 	"type": PowerupType.PASSIVE, 
+		"text": "Reduces handling but the first instance of damage is ignored on each level",
+		"texture": preload("res://icon.svg")
+	},
+]
+
+const powerup_scene = preload("res://scenes/powerup.tscn")
+
+
+var powerups_left = []
+var chosen_powerups = []
+
+
 @export var energy_display: Node
+@onready var blocker : ColorRect = $Blocker
 
 var energy = 0
 
 
 func _ready() -> void:
+	powerups_left = POWERUPS.duplicate(false)
 	$Blocker.modulate.a = 0
 
 
@@ -29,7 +53,6 @@ func attempt_leap():
 
 
 func ascend():
-	var blocker : ColorRect = $Blocker
 	blocker.modulate.a = 0
 	blocker.mouse_filter = Control.MOUSE_FILTER_STOP
 	var upgrade_text : RichTextLabel = blocker.get_node("SelectLabel")
@@ -46,12 +69,26 @@ func ascend():
 		await get_tree().create_timer(0.03).timeout
 		upgrade_text.visible_characters += 1
 
+	create_powerups()
+
 
 func descend():
-	var blocker : ColorRect = $Blocker
+	SystemBridge.car.descend()
 	blocker.modulate.a = 1
 	blocker.mouse_filter = Control.MOUSE_FILTER_PASS
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	for i in range(25):
 		await get_tree().create_timer(0.015).timeout
 		blocker.modulate.a -= 1/25.0
+
+	for kid in blocker.get_node("HBoxContainer").get_children():
+		kid.queue_free()
+
+
+func create_powerups():
+	powerups_left.shuffle()
+	for i in range(3):
+		var instance = powerup_scene.instantiate()
+		instance.powerup = powerups_left.pop_back()
+		# instance.get_node("VBoxContainer/Label").text = "Placeholder"
+		blocker.get_node("HBoxContainer").add_child(instance)
