@@ -30,6 +30,8 @@ var barrier_hits_left = 0
 var invulnerability_period = 0
 var vincible = true
 
+var boosting = false
+
 var button_abilities = []
 
 func _ready() -> void:
@@ -83,7 +85,7 @@ func _process(delta: float) -> void:
 				if button.global_position.distance_squared_to(arm.global_position) < 0.06:
 					if len(button_abilities) > i and button.on_cooldown == false:
 						activate_ability(button_abilities[i])
-					button.press(10)
+					button.press(12)
 				i += 1
 		else:
 			arm.set_arm_mode(arm.Mode.GRAB)
@@ -182,6 +184,7 @@ func _physics_process(delta: float) -> void:
 		handling_mult *= 1.35
 	if UI.has_powerup("Tungsten Cube"):
 		handling_mult *= 0.8
+
 	handling_mult = clamp(handling_mult, 0.5, 1.75)
 	
 	var direction = (wheel.rotation.x - (PI/12)) * steer_speed * handling_mult
@@ -237,6 +240,12 @@ func _on_hitbox_area_entered(area: Area3D) -> void:
 			$BarrierSound.play()
 			return
 		
+		if boosting:
+			control_timer = 0.1
+			invulnerability_period = 0.1
+			$BarrierSound.play()
+			return
+		
 		for string in area.get_groups():
 			match string:
 				"lvl2":
@@ -287,10 +296,31 @@ func descend():
 
 
 func activate_ability(ability):
-	print(ability)
 	match ability["name"]:
 		"Time Dilation Button":
 			$TimeStopSound.play()
 			Engine.time_scale = 0.45
 			await get_tree().create_timer(4, true, true, true).timeout
 			Engine.time_scale = 1
+		"Retro Rocket":
+			boosting = true
+			SystemBridge.generator.speed += 10
+			SystemBridge.generator.score_level_mult_bonus *= 2
+			steer_speed += 0.8
+			$BoostSound.play()
+			lerp_fov(2)
+			# camera.fov += 10
+			await get_tree().create_timer(4).timeout
+			$BoostSound.stop()
+			# camera.fov -= 10
+			lerp_fov(-2)
+			boosting = false
+			steer_speed -= 0.8
+			SystemBridge.generator.speed -= 10
+			SystemBridge.generator.score_level_mult_bonus /= 2
+
+
+func lerp_fov(mult):
+	for i in range(10):
+		camera.fov += 1 * mult
+		await get_tree().create_timer(0.02).timeout

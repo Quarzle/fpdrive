@@ -61,6 +61,12 @@ const POWERUPS = [
 		"text": "Gain 1 health. The next 3 times you are damaged are blocked",
 		"texture": preload("uid://b73c16uunug33")
 	},
+	{
+		"name": "Retro Rocket",
+	 	"type": PowerupType.ACTIVATED, 
+		"text": "Press the button boost forward and become invincible",
+		"texture": preload("uid://bjgprq6i5wexm")
+	},
 ]
 
 const powerup_scene = preload("res://scenes/powerup.tscn")
@@ -80,6 +86,10 @@ func _ready() -> void:
 	powerups_left = POWERUPS.duplicate(false)
 	$Blocker.modulate.a = 0
 
+	await get_tree().create_timer(1).timeout
+	chosen_powerups = powerups_left
+	apply_instant_powerups()
+
 
 func gain_energy(amount):
 	$EnergyGainSound.play()
@@ -88,6 +98,7 @@ func gain_energy(amount):
 
 
 func reset():
+	Engine.time_scale = 1
 	energy = 0
 	energy_display.set_energy(energy)
 

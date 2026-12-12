@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://dkbcsjtgltg5o" path="res://audio/empowered_switch.ogg" id="14_a1jdg"]
 [ext_resource type="PackedScene" uid="uid://bam32ks6esoe1" path="res://scenes/button.tscn" id="15_7vqyg"]
 [ext_resource type="AudioStream" uid="uid://dkui6qscy3x8x" path="res://audio/stop.ogg" id="15_l8qg8"]
+[ext_resource type="AudioStream" uid="uid://b05xbptcwrwgm" path="res://audio/boost.ogg" id="16_f45sw"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_50v30"]
 render_priority = 0
@@ -209,10 +210,16 @@ volume_db = -4.5
 pitch_scale = 0.9
 bus = &"SFX"
 
-[node name="button1" parent="." index="16" unique_id=1160864835 instance=ExtResource("15_7vqyg")]
+[node name="BoostSound" type="AudioStreamPlayer" parent="." index="16" unique_id=1143533939]
+stream = ExtResource("16_f45sw")
+volume_db = -5.0
+pitch_scale = 0.9
+bus = &"SFX"
+
+[node name="button1" parent="." index="17" unique_id=1160864835 instance=ExtResource("15_7vqyg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.6478473, 0)
 
-[node name="button2" parent="." index="17" unique_id=809481836 instance=ExtResource("15_7vqyg")]
+[node name="button2" parent="." index="18" unique_id=809481836 instance=ExtResource("15_7vqyg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.6478473, 0)
 
 [connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
