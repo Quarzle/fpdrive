@@ -7,7 +7,7 @@ func _ready() -> void:
 	if num < 3:
 			$BatteryIcon.show()
 			$Area3D.add_to_group("grants_charge")
-	elif num < 4 and SystemBridge.car.Hearts.health < 10:
+	elif num < 4 and SystemBridge.car.get_node("Hearts").health < 10:
 			$HeartIcon.show()
 			$Area3D.add_to_group("grants_health")
 	elif num < 5:

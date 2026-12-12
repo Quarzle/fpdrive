@@ -114,6 +114,8 @@ func reset():
 	Engine.time_scale = 1
 	energy = 0
 	energy_display.set_energy(energy)
+	powerups_left = POWERUPS.duplicate(false)
+	chosen_powerups = []
 
 
 func attempt_leap():

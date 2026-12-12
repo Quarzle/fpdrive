@@ -181,7 +181,7 @@ func _physics_process(delta: float) -> void:
 	if UI.has_powerup("Oil"):
 		handling_mult *= 1.25
 	if UI.has_powerup("Backup Joystick"):
-		handling_mult *= 1.35
+		handling_mult *= 1.4
 	if UI.has_powerup("Tungsten Cube"):
 		handling_mult *= 0.8
 
@@ -372,3 +372,17 @@ func lerp_fov(mult):
 	for i in range(12):
 		camera.fov += 1 * mult
 		await get_tree().create_timer(0.01).timeout
+
+
+func screen_shake():
+	var intensity = 0.02
+	var initial_position = camera.position
+	for i in range(10):
+		camera.position = initial_position + Vector3(randf_range(-intensity, intensity), randf_range(-intensity, intensity), randf_range(-intensity, intensity))
+		intensity += 0.005
+		await get_tree().create_timer(0.01).timeout
+	for i in range(10):
+		camera.position = initial_position + Vector3(randf_range(-intensity, intensity), randf_range(-intensity, intensity), randf_range(-intensity, intensity))
+		intensity -= 0.01
+		await get_tree().create_timer(0.01).timeout
+	# print("shake")
