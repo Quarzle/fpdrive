@@ -10,6 +10,10 @@ random_pitch = 1.122462
 streams_count = 1
 stream_0/stream = ExtResource("3_ligsd")
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g6kp1"]
+height = 5.0
+radius = 3.7666016
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hb4q2"]
 resource_name = "MEGAROCK"
 cull_mode = 2
@@ -85,10 +89,6 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_ligsd")
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_g6kp1"]
-height = 5.0
-radius = 3.7666016
-
 [node name="meteor" unique_id=1156775456 instance=ExtResource("1_cdi5q")]
 
 [node name="Meteor" parent="." index="0" unique_id=1635417224]
@@ -99,6 +99,13 @@ script = ExtResource("2_ngp56")
 stream = SubResource("AudioStreamRandomizer_c6lak")
 volume_db = -2.0
 bus = &"SFX"
+
+[node name="Collision" type="Area3D" parent="Meteor" index="1" unique_id=1652072052 groups=["damager", "lvl2", "push_right"]]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 12.25, 0, -2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Meteor/Collision" index="0" unique_id=1333994089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.870224, 1.5000005, 7.9649134)
+shape = SubResource("CylinderShape3D_g6kp1")
 
 [node name="Meteor2" type="MeshInstance3D" parent="." index="1" unique_id=378931305]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -63.53489, 0, -8.09979)
@@ -111,6 +118,13 @@ stream = SubResource("AudioStreamRandomizer_c6lak")
 volume_db = -2.0
 bus = &"SFX"
 
+[node name="Collision" type="Area3D" parent="Meteor2" index="1" unique_id=2039980864 groups=["damager", "lvl2", "push_left"]]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 15.883722, 0, 2.0249474)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Meteor2/Collision" index="0" unique_id=1038905535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.423252, 1.5000005, -8.018587)
+shape = SubResource("CylinderShape3D_g6kp1")
+
 [node name="Meteor3" type="MeshInstance3D" parent="." index="2" unique_id=1538678212]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -23.53489, 0, -2.0997896)
 mesh = SubResource("ArrayMesh_v4d2v")
@@ -122,25 +136,16 @@ stream = SubResource("AudioStreamRandomizer_c6lak")
 volume_db = -2.0
 bus = &"SFX"
 
+[node name="Collision" type="Area3D" parent="Meteor3" index="1" unique_id=1049110332 groups=["damager", "lvl2", "push_left"]]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 15.883722, 0, 2.0249474)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Meteor3/Collision" index="0" unique_id=81780500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.423252, 1.5000005, -8.018587)
+shape = SubResource("CylinderShape3D_g6kp1")
+
 [node name="Road" type="MeshInstance3D" parent="." index="3" unique_id=2092405796]
 transform = Transform3D(40, 0, 0, 0, 4, 0, 0, 0, 16, -40, -0.5, 0)
 mesh = SubResource("ArrayMesh_c6lak")
 
-[node name="CollisionLeft" type="Area3D" parent="." index="4" unique_id=1652072052 groups=["damager", "lvl2", "push_right"]]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionLeft" index="0" unique_id=1333994089]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.870224, 1.5000005, 7.9649134)
-shape = SubResource("CylinderShape3D_g6kp1")
-
-[node name="CollisionRight" type="Area3D" parent="." index="5" unique_id=2039980864 groups=["damager", "lvl2", "push_left"]]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionRight" index="0" unique_id=1038905535]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.423252, 1.5000005, -8.018587)
-shape = SubResource("CylinderShape3D_g6kp1")
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="CollisionRight" index="1" unique_id=513478006]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.608044, 1.5000005, -2.0606108)
-shape = SubResource("CylinderShape3D_g6kp1")
-
-[node name="Pickup" parent="." index="6" unique_id=1147650431 instance=ExtResource("3_ngp56")]
+[node name="Pickup" parent="." index="4" unique_id=1147650431 instance=ExtResource("3_ngp56")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.14698, 0, -5.374675)

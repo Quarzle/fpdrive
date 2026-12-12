@@ -34,7 +34,7 @@ const POWERUPS = [
 	{
 		"name": "Lucky Star",
 	 	"type": PowerupType.PASSIVE, 
-		"text": "Gain 50% more score",
+		"text": "Gain 0.5 additional score multiplier",
 		"texture": preload("uid://ducrckur87dyd")
 	},
 	{
@@ -86,7 +86,7 @@ const powerup_scene = preload("res://scenes/powerup.tscn")
 
 var powerups_left = []
 var chosen_powerups = []
-
+var is_descending := false
 
 @export var energy_display: Node
 @onready var blocker : ColorRect = $Blocker
@@ -114,6 +114,10 @@ func reset():
 	Engine.time_scale = 1
 	energy = 0
 	energy_display.set_energy(energy)
+
+
+func full_reset():
+	reset()
 	powerups_left = POWERUPS.duplicate(false)
 	chosen_powerups = []
 
@@ -148,6 +152,10 @@ func ascend():
 
 
 func descend():
+	if is_descending:
+		return
+	is_descending = true
+	print(powerups_left)
 	$PowerUpSound.play()
 	SystemBridge.car.descend()
 	blocker.modulate.a = 1
@@ -164,6 +172,8 @@ func descend():
 		if !kid.chosen:
 			powerups_left.append(kid.powerup)
 		kid.queue_free()
+
+	is_descending = false
 
 
 func create_powerups():

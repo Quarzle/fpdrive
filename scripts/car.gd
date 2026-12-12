@@ -307,7 +307,7 @@ func _on_hitbox_area_entered(area: Area3D) -> void:
 
 
 func die():
-	UI.reset()
+	UI.full_reset()
 	get_tree().reload_current_scene.call_deferred()
 
 
