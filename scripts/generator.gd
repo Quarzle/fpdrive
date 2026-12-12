@@ -66,3 +66,5 @@ func _physics_process(delta: float) -> void:
 	if current_step % segments_per_energy_gain == segments_per_energy_gain - 1 && passive_energy_gain_checker == 0 && SystemBridge.car.vincible:
 		passive_energy_gain_checker = 1
 		UI.gain_energy(1)
+		if UI.has_powerup("Mysterious Capacitor"):
+			UI.gain_energy(1)

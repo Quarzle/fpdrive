@@ -233,16 +233,16 @@ func _on_hitbox_area_entered(area: Area3D) -> void:
 			velocity.z = -21
 			control_timer = 0.5
 
+		if boosting:
+			control_timer = 0.1
+			invulnerability_period = 0.0
+			$BarrierSound.play()
+			return
+
 		if barrier_hits_left > 0:
 			control_timer = 0.2
 			barrier_hits_left -= 1
 			invulnerability_period = 1.1
-			$BarrierSound.play()
-			return
-		
-		if boosting:
-			control_timer = 0.1
-			invulnerability_period = 0.1
 			$BarrierSound.play()
 			return
 		
@@ -255,7 +255,55 @@ func _on_hitbox_area_entered(area: Area3D) -> void:
 				_:
 					pass
 		if $Hearts.health <= 0:
-			die()		
+			die()
+
+	if area.is_in_group("pickup") and vincible:
+		var type = -1
+		if area.is_in_group("grants_health"):
+			type = 0
+			$Hearts.add_health(1)
+			area.get_parent().notify()
+			$PickupCollectSound.play()
+
+		if area.is_in_group("grants_charge"):
+			type = 1
+			UI.gain_energy(1)
+			area.get_parent().notify()
+			$PickupCollectSound.play()
+
+		if area.is_in_group("grants_mult"):
+			type = 2
+			SystemBridge.generator.score_level_mult_bonus += 0.1
+			area.get_parent().notify()
+			$PickupCollectSound.play()
+
+		if area.is_in_group("grants_score"):
+			type = 3
+			SystemBridge.generator.score += 1000
+			area.get_parent().notify()
+			$PickupCollectSound.play()
+
+		await get_tree().create_timer(0.3).timeout
+		if UI.has_powerup("Hoarder's Sack") and vincible:
+			if type == 0:
+				$Hearts.add_health(1)
+				area.get_parent().notify()
+				$PickupCollectSound.play()
+
+			if type == 1:
+				UI.gain_energy(1)
+				area.get_parent().notify()
+				$PickupCollectSound.play()
+
+			if type == 2:
+				SystemBridge.generator.score_level_mult_bonus += 0.1
+				area.get_parent().notify()
+				$PickupCollectSound.play()
+
+			if type == 3:
+				SystemBridge.generator.score += 1000
+				area.get_parent().notify()
+				$PickupCollectSound.play()
 
 
 func die():
@@ -321,6 +369,6 @@ func activate_ability(ability):
 
 
 func lerp_fov(mult):
-	for i in range(10):
+	for i in range(12):
 		camera.fov += 1 * mult
-		await get_tree().create_timer(0.02).timeout
+		await get_tree().create_timer(0.01).timeout

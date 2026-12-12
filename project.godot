@@ -30,6 +30,11 @@ damager=""
 push_right=""
 lvl2=""
 push_left=""
+grants_charge=""
+grants_health=""
+pickup=""
+grants_mult=""
+grants_score=""
 
 [input]
 

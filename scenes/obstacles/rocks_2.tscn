@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ccnlox5basiu3"]
 
 [ext_resource type="PackedScene" uid="uid://c8r1nvjn7yafk" path="res://models/rocks2.glb" id="1_wj2ow"]
+[ext_resource type="PackedScene" uid="uid://d214rrpr32l6e" path="res://scenes/pickup.tscn" id="2_ti6hi"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wj2ow"]
 size = Vector3(3.9119873, 2.942627, 3.4996338)
@@ -54,3 +55,9 @@ shape = SubResource("CylinderShape3D_wwbyx")
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="CollisionRight" index="2" unique_id=1936621102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.655624, -0.041229248, -13.112549)
 shape = SubResource("CylinderShape3D_p26m7")
+
+[node name="Pickup" parent="." index="3" unique_id=1147650431 instance=ExtResource("2_ti6hi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 11)
+
+[node name="Pickup2" parent="." index="4" unique_id=1001506328 instance=ExtResource("2_ti6hi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62, 0, 13)

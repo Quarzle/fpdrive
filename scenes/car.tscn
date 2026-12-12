@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://bam32ks6esoe1" path="res://scenes/button.tscn" id="15_7vqyg"]
 [ext_resource type="AudioStream" uid="uid://dkui6qscy3x8x" path="res://audio/stop.ogg" id="15_l8qg8"]
 [ext_resource type="AudioStream" uid="uid://b05xbptcwrwgm" path="res://audio/boost.ogg" id="16_f45sw"]
+[ext_resource type="AudioStream" uid="uid://dqeuyhrpwwulu" path="res://audio/power_up.wav" id="18_wqyfr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_50v30"]
 render_priority = 0
@@ -115,6 +116,11 @@ stream_0/stream = ExtResource("14_a1jdg")
 random_pitch = 1.1095694
 streams_count = 1
 stream_0/stream = ExtResource("15_l8qg8")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5alo1"]
+random_pitch = 1.2599211
+streams_count = 1
+stream_0/stream = ExtResource("18_wqyfr")
 
 [node name="car" unique_id=1126422667 node_paths=PackedStringArray("camera", "arm", "wheel", "lever") instance=ExtResource("1_c35m8")]
 script = ExtResource("2_50v30")
@@ -221,5 +227,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.6478473, 0)
 
 [node name="button2" parent="." index="18" unique_id=809481836 instance=ExtResource("15_7vqyg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.6478473, 0)
+
+[node name="PickupCollectSound" type="AudioStreamPlayer" parent="." index="19" unique_id=59236993]
+stream = SubResource("AudioStreamRandomizer_5alo1")
+volume_db = -10.0
+pitch_scale = 1.5
+max_polyphony = 4
+bus = &"SFX"
 
 [connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]

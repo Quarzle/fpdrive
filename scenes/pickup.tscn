@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://d214rrpr32l6e"]
+
+[ext_resource type="Script" uid="uid://t21ivc8peuky" path="res://scripts/pickup.gd" id="1_7cqbe"]
+[ext_resource type="Texture2D" uid="uid://bvs4bylhjdp4p" path="res://textures/battery_full.png" id="2_gyxxy"]
+[ext_resource type="Texture2D" uid="uid://bfyfvblvebh6b" path="res://textures/heart.png" id="3_gyxxy"]
+[ext_resource type="Texture2D" uid="uid://ducrckur87dyd" path="res://textures/items/star.png" id="4_4m06l"]
+[ext_resource type="Texture2D" uid="uid://bpjesmhx77ma4" path="res://textures/super_star.png" id="5_hqyie"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_4m06l"]
+radius = 1.4
+
+[sub_resource type="Gradient" id="Gradient_4m06l"]
+offsets = PackedFloat32Array(0.35531983, 1)
+colors = PackedColorArray(0.57005775, 0.31540638, 1.92523e-07, 1, 0.40250537, 0.32991034, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_hqyie"]
+gradient = SubResource("Gradient_4m06l")
+
+[sub_resource type="Curve" id="Curve_t0qhb"]
+_data = [Vector2(0, 0), 0.0, 1.0781702, 0, 0, Vector2(0.35093957, 0.3492452), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_mj4kx"]
+curve = SubResource("Curve_t0qhb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ror3w"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.8
+emission_ring_radius = 0.4
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angle_min = -24.99999
+angle_max = 25.500011
+direction = Vector3(0, 1, 0)
+spread = 71.03
+initial_velocity_min = 6.95
+initial_velocity_max = 6.95
+scale_curve = SubResource("CurveTexture_mj4kx")
+color_ramp = SubResource("GradientTexture1D_hqyie")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hlv8s"]
+vertex_color_use_as_albedo = true
+grow_amount = 0.475
+
+[sub_resource type="SphereMesh" id="SphereMesh_j61ql"]
+material = SubResource("StandardMaterial3D_hlv8s")
+radial_segments = 16
+rings = 8
+
+[node name="Pickup" type="Node3D" unique_id=1147650431]
+script = ExtResource("1_7cqbe")
+
+[node name="BatteryIcon" type="Sprite3D" parent="." unique_id=983930768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+pixel_size = 0.0075
+billboard = 1
+alpha_cut = 1
+texture = ExtResource("2_gyxxy")
+
+[node name="HeartIcon" type="Sprite3D" parent="." unique_id=939682046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+visible = false
+pixel_size = 0.005
+billboard = 1
+alpha_cut = 1
+texture = ExtResource("3_gyxxy")
+
+[node name="StarIcon" type="Sprite3D" parent="." unique_id=800406791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+visible = false
+pixel_size = 0.005
+billboard = 1
+alpha_cut = 1
+texture = ExtResource("4_4m06l")
+
+[node name="SuperStarIcon" type="Sprite3D" parent="." unique_id=244702740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+visible = false
+pixel_size = 0.005
+billboard = 1
+alpha_cut = 1
+texture = ExtResource("5_hqyie")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=626188259 groups=["pickup"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1387993489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_4m06l")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=321809056]
+visible = false
+emitting = false
+amount = 10
+lifetime = 0.25
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_ror3w")
+draw_pass_1 = SubResource("SphereMesh_j61ql")

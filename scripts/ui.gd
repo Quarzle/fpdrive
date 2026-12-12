@@ -67,6 +67,18 @@ const POWERUPS = [
 		"text": "Press the button boost forward and become invincible",
 		"texture": preload("uid://bjgprq6i5wexm")
 	},
+	{
+		"name": "Hoarder's Sack",
+	 	"type": PowerupType.PASSIVE, 
+		"text": "Whenever you pick up a minor item, receive 2 of it.",
+		"texture": preload("uid://dt1dd2560swwa")
+	},
+	{
+		"name": "Mysterious Capacitor",
+	 	"type": PowerupType.PASSIVE, 
+		"text": "Gain double passive energy generation",
+		"texture": preload("uid://chblaqi6j242l")
+	},
 ]
 
 const powerup_scene = preload("res://scenes/powerup.tscn")
@@ -86,9 +98,10 @@ func _ready() -> void:
 	powerups_left = POWERUPS.duplicate(false)
 	$Blocker.modulate.a = 0
 
-	await get_tree().create_timer(1).timeout
-	chosen_powerups = powerups_left
-	apply_instant_powerups()
+	# FOR DEBUG
+	# await get_tree().create_timer(1).timeout
+	# chosen_powerups = powerups_left
+	# apply_instant_powerups()
 
 
 func gain_energy(amount):
