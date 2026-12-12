@@ -49,6 +49,18 @@ const POWERUPS = [
 		"text": "Massively increases car handling",
 		"texture": preload("uid://ct4i4ex2qfwi1")
 	},
+	{
+		"name": "Time Dilation Button",
+	 	"type": PowerupType.ACTIVATED, 
+		"text": "Press the button to slow time temporarily",
+		"texture": preload("uid://bmc8mwvof3hu1")
+	},
+	{
+		"name": "Alien Scrap Plating",
+	 	"type": PowerupType.INSTANT, 
+		"text": "Gain 1 health. The next 3 times you are damaged are blocked",
+		"texture": preload("uid://b73c16uunug33")
+	},
 ]
 
 const powerup_scene = preload("res://scenes/powerup.tscn")
@@ -140,11 +152,19 @@ func create_powerups():
 func apply_instant_powerups():
 	var new_list = []
 	for powerup in chosen_powerups:
+		if !powerup:
+			SystemBridge.generator.score += 1000
+			continue
 		if powerup["type"] == PowerupType.INSTANT:
 			if powerup["name"] == "Robot Pancake":
 				SystemBridge.car.get_node("Hearts").add_health(2)
+			if powerup["name"] == "Alien Scrap Plating":
+				SystemBridge.car.get_node("Hearts").add_health(1)
+				SystemBridge.car.barrier_hits_left += 3
 		else:
 			new_list.append(powerup)
+			if powerup["type"] == PowerupType.ACTIVATED and !powerup in SystemBridge.car.button_abilities:
+				SystemBridge.car.button_abilities.append(powerup)
 	chosen_powerups = new_list
 				
 

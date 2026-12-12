@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bam32ks6esoe1"]
+
+[ext_resource type="PackedScene" uid="uid://bqhka0p1ls7p1" path="res://models/button.glb" id="1_rhj8v"]
+[ext_resource type="Script" uid="uid://die7sreyc6rp2" path="res://scripts/button.gd" id="2_3q610"]
+[ext_resource type="AudioStream" uid="uid://bjcgsyooa44jq" path="res://audio/button_down.ogg" id="3_i7y4x"]
+[ext_resource type="AudioStream" uid="uid://7tjfwi4oitfn" path="res://audio/button_up.ogg" id="4_1bdt2"]
+[ext_resource type="Script" uid="uid://bdq6b4k3xlthp" path="res://scripts/world_space_ui.gd" id="5_1bdt2"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8m7bo"]
+random_pitch = 1.1159971
+streams_count = 1
+stream_0/stream = ExtResource("3_i7y4x")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_t81cg"]
+random_pitch = 1.1159971
+streams_count = 1
+stream_0/stream = ExtResource("4_1bdt2")
+
+[node name="button" unique_id=1160864835 node_paths=PackedStringArray("button_part") instance=ExtResource("1_rhj8v")]
+script = ExtResource("2_3q610")
+button_part = NodePath("Cube_001")
+
+[node name="Cube" parent="." index="0" unique_id=185679350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29999998, 0)
+
+[node name="Cube_001" parent="." index="1" unique_id=1686418967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.299, 0)
+
+[node name="ButtonDownAudio" type="AudioStreamPlayer" parent="." index="2" unique_id=1793270829]
+stream = SubResource("AudioStreamRandomizer_8m7bo")
+max_polyphony = 3
+bus = &"SFX"
+
+[node name="ButtonUpAudio" type="AudioStreamPlayer" parent="." index="3" unique_id=262975479]
+stream = SubResource("AudioStreamRandomizer_t81cg")
+volume_db = 0.2
+max_polyphony = 3
+bus = &"SFX"
+
+[node name="CooldownAlert" type="Label3D" parent="." index="4" unique_id=650536028]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.2351742e-08, 0.29999983, 0)
+pixel_size = 0.0035
+billboard = 1
+modulate = Color(0.85490197, 0.33333334, 0.2509804, 1)
+text = "On Cooldown!
+"
+script = ExtResource("5_1bdt2")

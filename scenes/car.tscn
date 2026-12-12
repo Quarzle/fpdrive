@@ -14,6 +14,8 @@
 [ext_resource type="AudioStream" uid="uid://bxpxrno0qy48v" path="res://audio/metal_punch.mp3" id="12_6mia2"]
 [ext_resource type="AudioStream" uid="uid://dxq2ys0f10k8m" path="res://audio/switch.mp3" id="13_6mia2"]
 [ext_resource type="AudioStream" uid="uid://dkbcsjtgltg5o" path="res://audio/empowered_switch.ogg" id="14_a1jdg"]
+[ext_resource type="PackedScene" uid="uid://bam32ks6esoe1" path="res://scenes/button.tscn" id="15_7vqyg"]
+[ext_resource type="AudioStream" uid="uid://dkui6qscy3x8x" path="res://audio/stop.ogg" id="15_l8qg8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_50v30"]
 render_priority = 0
@@ -108,6 +110,11 @@ random_pitch = 1.0293022
 streams_count = 1
 stream_0/stream = ExtResource("14_a1jdg")
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wqyfr"]
+random_pitch = 1.1095694
+streams_count = 1
+stream_0/stream = ExtResource("15_l8qg8")
+
 [node name="car" unique_id=1126422667 node_paths=PackedStringArray("camera", "arm", "wheel", "lever") instance=ExtResource("1_c35m8")]
 script = ExtResource("2_50v30")
 camera = NodePath("Camera3D")
@@ -195,5 +202,17 @@ bus = &"SFX"
 [node name="EmpoweredSwitchSound" type="AudioStreamPlayer" parent="." index="14" unique_id=224573273]
 stream = SubResource("AudioStreamRandomizer_f45sw")
 bus = &"SFX"
+
+[node name="TimeStopSound" type="AudioStreamPlayer" parent="." index="15" unique_id=1788280063]
+stream = SubResource("AudioStreamRandomizer_wqyfr")
+volume_db = -4.5
+pitch_scale = 0.9
+bus = &"SFX"
+
+[node name="button1" parent="." index="16" unique_id=1160864835 instance=ExtResource("15_7vqyg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.6478473, 0)
+
+[node name="button2" parent="." index="17" unique_id=809481836 instance=ExtResource("15_7vqyg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.6478473, 0)
 
 [connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]

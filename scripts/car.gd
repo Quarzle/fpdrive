@@ -30,6 +30,8 @@ var barrier_hits_left = 0
 var invulnerability_period = 0
 var vincible = true
 
+var button_abilities = []
+
 func _ready() -> void:
 	SystemBridge.car = self
 	camera.fov = 75.0
@@ -72,9 +74,17 @@ func _process(delta: float) -> void:
 	if target_local == null:
 		target_local = ray_origin_local + ray_dir_local * fallback_distance
 
-	if Input.is_action_pressed("Press"):
+	if Input.is_action_pressed("Press") and vincible:
 		if targeting_buttons:
 			target_local.y -= 0.1
+			var buttons = [$button1, $button2]
+			var i = 0
+			for button in buttons:
+				if button.global_position.distance_squared_to(arm.global_position) < 0.06:
+					if len(button_abilities) > i and button.on_cooldown == false:
+						activate_ability(button_abilities[i])
+					button.press(10)
+				i += 1
 		else:
 			arm.set_arm_mode(arm.Mode.GRAB)
 			target_local.y -= 0.02
@@ -86,7 +96,7 @@ func _process(delta: float) -> void:
 
 	# Move the arm toward the target.
 	var target_global := to_global(target_local)
-	arm.global_position = arm.global_position.lerp(target_global, 1.0 - exp(-follow_speed * delta))
+	arm.global_position = arm.global_position.lerp(target_global, (1.0 - exp(-follow_speed * delta)) * (1/Engine.time_scale))
 
 	var wheel_neutral := PI / 12.0
 	var arm_local := to_local(arm.global_position)
@@ -122,6 +132,7 @@ func _process(delta: float) -> void:
 			lever.rotation.z = lerp_angle(lever.rotation.z, 0, 0.3)
 	else:
 		lever.rotation.z = lerp_angle(lever.rotation.z, 0, 0.3)
+	
 	if lever.rotation.z < -1.0 && vincible:
 		# $SwitchSound.play()
 		if !UI.attempt_leap():
@@ -131,6 +142,16 @@ func _process(delta: float) -> void:
 			$EmpoweredSwitchSound.play()
 			ascend()
 		# print("Activate!")
+	
+	match len(button_abilities):
+		1:
+			$button1.show()
+		2:
+			$button1.show()
+			$button2.show()
+		_:
+			$button1.hide()
+			$button2.hide()
 
 
 func get_valid_plane_hit(plane: Plane, ray_origin: Vector3, ray_dir: Vector3):
@@ -235,7 +256,9 @@ func die():
 
 func ascend():
 	SystemBridge.generator.score_level_mult_bonus += 0.2
-	barrier_hits_left = 0
+	# barrier_hits_left = 0
+	if UI.has_powerup("Tungsten Cube") and barrier_hits_left <= 0: # done twice so plating works
+		barrier_hits_left = 1
 	SystemBridge.generator.speed += 5
 	camera.fov = 75
 	vincible = false
@@ -259,5 +282,15 @@ func descend():
 		await get_tree().create_timer(0.01).timeout
 	camera.fov = 75
 	vincible = true
-	if UI.has_powerup("Tungsten Cube"):
-		barrier_hits_left += 1
+	if UI.has_powerup("Tungsten Cube") and barrier_hits_left <= 0:
+		barrier_hits_left = 1
+
+
+func activate_ability(ability):
+	print(ability)
+	match ability["name"]:
+		"Time Dilation Button":
+			$TimeStopSound.play()
+			Engine.time_scale = 0.45
+			await get_tree().create_timer(4, true, true, true).timeout
+			Engine.time_scale = 1

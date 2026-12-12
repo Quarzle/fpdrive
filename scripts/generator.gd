@@ -39,11 +39,11 @@ func _physics_process(delta: float) -> void:
 
 	UI.get_node("ScoreMultLabel").text = "x"+str((score_mult*1))
 	var sets : LabelSettings = UI.get_node("ScoreMultLabel").label_settings
-	sets.font_color.r = 1 - ((score_mult-1)/5)
-	sets.font_color.b = 1 - ((score_mult-1)/5)
+	sets.font_color.r = clamp(1 - ((score_mult-1)/5), 0, 1)
+	sets.font_color.b = clamp(1 - ((score_mult-1)/5), 0, 1)
 
 	if SystemBridge.car.vincible:
-		score += (speed + speed_additions) * delta * score_mult
+		score += (speed + speed_additions) * delta * score_mult * (1/Engine.time_scale)
 		UI.get_node("ScoreLabel").text = "Score: "+str(int(score*1))
 		speed += accel * delta
 
