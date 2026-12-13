@@ -185,7 +185,7 @@ script = ExtResource("2_ngp56")
 
 [node name="HitSound" type="AudioStreamPlayer" parent="Meteor" index="0" unique_id=425039906]
 stream = SubResource("AudioStreamRandomizer_c6lak")
-volume_db = -2.0
+volume_db = -3.5
 bus = &"SFX"
 
 [node name="Collision" type="Area3D" parent="Meteor" index="1" unique_id=1652072052 groups=["damager", "lvl2", "push_right"]]
@@ -227,7 +227,7 @@ offset = 3.0
 
 [node name="HitSound" type="AudioStreamPlayer" parent="Meteor2" index="0" unique_id=1435547655]
 stream = SubResource("AudioStreamRandomizer_c6lak")
-volume_db = -2.0
+volume_db = -3.5
 bus = &"SFX"
 
 [node name="Collision" type="Area3D" parent="Meteor2" index="1" unique_id=2039980864 groups=["damager", "lvl2", "push_left"]]
@@ -269,7 +269,7 @@ offset = 1.0
 
 [node name="HitSound" type="AudioStreamPlayer" parent="Meteor3" index="0" unique_id=989906961]
 stream = SubResource("AudioStreamRandomizer_c6lak")
-volume_db = -2.0
+volume_db = -3.5
 bus = &"SFX"
 
 [node name="Collision" type="Area3D" parent="Meteor3" index="1" unique_id=1049110332 groups=["damager", "lvl2", "push_left"]]

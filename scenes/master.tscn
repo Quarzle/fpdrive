@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bpjesmhx77ma4" path="res://textures/super_star.png" id="5_56xkn"]
 [ext_resource type="Texture2D" uid="uid://bvs4bylhjdp4p" path="res://textures/battery_full.png" id="6_hth0s"]
 [ext_resource type="AudioStream" uid="uid://ccan36jowgly7" path="res://audio/dit.wav" id="7_kjytq"]
+[ext_resource type="AudioStream" uid="uid://dli417k2oawus" path="res://audio/defeat.ogg" id="8_56xkn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_aynem"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -413,6 +414,10 @@ text = "I give charge when picked up"
 stream = SubResource("AudioStreamRandomizer_56xkn")
 volume_db = -10.0
 max_polyphony = 8
+bus = &"SFX"
+
+[node name="CrashSound" type="AudioStreamPlayer" parent="." unique_id=1273263608]
+stream = ExtResource("8_56xkn")
 bus = &"SFX"
 
 [connection signal="pressed" from="EndScreen/Button" to="." method="restart"]

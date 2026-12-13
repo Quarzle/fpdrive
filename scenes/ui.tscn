@@ -174,7 +174,7 @@ label_settings = SubResource("LabelSettings_gdt2y")
 
 [node name="PowerUpSound" type="AudioStreamPlayer" parent="." unique_id=526287028]
 stream = ExtResource("4_gdt2y")
-volume_db = -10.0
+volume_db = -6.0
 bus = &"SFX"
 
 [node name="EnergyGainSound" type="AudioStreamPlayer" parent="." unique_id=1247555772]

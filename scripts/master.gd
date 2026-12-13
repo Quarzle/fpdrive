@@ -4,8 +4,11 @@ const mini_item = preload("uid://dkd171xca4hlh")
 
 var first_time_play = true
 
+var teaching = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	teaching = false
 	SystemBridge.master_scene = self
 	$TitleScreen.visible = true
 	get_tree().paused = true
@@ -19,6 +22,8 @@ func _process(_delta: float) -> void:
 
 
 func game_over():
+	teaching = false
+	$CrashSound.play()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = true
 	$EndScreen.visible = true
@@ -32,6 +37,7 @@ func game_over():
 	
 
 func restart():
+	teaching = false
 	$MenuSound.play()
 	$LoadingScreen.visible = true
 	$EndScreen.visible = false
@@ -49,7 +55,10 @@ func restart():
 
 
 func _on_button_pressed() -> void:
+	if teaching:
+		return
 	if first_time_play:
+		teaching = true
 		$TutorialScreen/ContinueText.visible = false
 		$MenuSound.play()
 		first_time_play = false

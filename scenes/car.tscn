@@ -230,7 +230,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.6478473, 0)
 
 [node name="PickupCollectSound" type="AudioStreamPlayer" parent="." index="19" unique_id=59236993]
 stream = SubResource("AudioStreamRandomizer_5alo1")
-volume_db = -10.0
+volume_db = -7.0
 pitch_scale = 1.5
 max_polyphony = 4
 bus = &"SFX"

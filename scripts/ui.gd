@@ -155,7 +155,6 @@ func descend():
 	if is_descending:
 		return
 	is_descending = true
-	print(powerups_left)
 	$PowerUpSound.play()
 	SystemBridge.car.descend()
 	blocker.modulate.a = 1
