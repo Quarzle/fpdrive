@@ -307,8 +307,10 @@ func _on_hitbox_area_entered(area: Area3D) -> void:
 
 
 func die():
-	UI.full_reset()
-	get_tree().reload_current_scene.call_deferred()
+	$EngineSound.stop()
+	SystemBridge.master_scene.game_over()
+	# UI.full_reset()
+	# get_tree().reload_current_scene.call_deferred()
 
 
 func ascend():

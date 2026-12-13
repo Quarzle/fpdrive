@@ -14,7 +14,7 @@ func _ready() -> void:
 	origin = position
 	position -= Vector3(distance, -distance, distance) + (speed*offset*Vector3(1, -1, 1))
 	$Collision.process_mode = Node.PROCESS_MODE_DISABLED
-
+	$Particles.emitting = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -27,4 +27,4 @@ func _physics_process(delta: float) -> void:
 		shook = true
 		$HitSound.play()
 		SystemBridge.car.screen_shake()
-
+		$Particles.emitting = true

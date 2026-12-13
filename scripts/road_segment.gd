@@ -11,6 +11,7 @@ const obstacles = [
 	{"weight": 3, "scene": preload("uid://c7b5gtxlhlvtb")}, # cog_to_left.tscn
 	{"weight": 3, "scene": preload("uid://cd5g2yi0agxra")}, # cog_to_right.tscn
 	{"weight": 1, "scene": preload("uid://b32j5wpouvfe7")}, # meteor.tscn
+	{"weight": 2, "scene": preload("uid://x2mh63feoyu2")}, # bridge.tscn
 ]
 
 var obs_node = null

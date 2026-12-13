@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://x2mh63feoyu2"]
+
+[ext_resource type="PackedScene" uid="uid://cxidqgp0nat6q" path="res://models/bridge.glb" id="1_l0adc"]
+[ext_resource type="PackedScene" uid="uid://d214rrpr32l6e" path="res://scenes/pickup.tscn" id="2_2fhha"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2fhha"]
+size = Vector3(11.794434, 8.853821, 33.16687)
+
+[node name="bridge" unique_id=178288543 instance=ExtResource("1_l0adc")]
+
+[node name="CollisionLeft" type="Area3D" parent="." index="1" unique_id=2079503287 groups=["damager", "lvl2", "push_right"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionLeft" index="0" unique_id=1209598187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.982777, 3.458649, 24.4576)
+shape = SubResource("BoxShape3D_2fhha")
+
+[node name="CollisionRight" type="Area3D" parent="." index="2" unique_id=913905573 groups=["damager", "lvl2", "push_left"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionRight" index="0" unique_id=635084370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.983, 3.459, -24.458)
+shape = SubResource("BoxShape3D_2fhha")
+
+[node name="Pickup" parent="." index="3" unique_id=1147650431 instance=ExtResource("2_2fhha")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.14698, 0, 0.025325209)

@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://dq6ctgxl5tby7"]
 
-[ext_resource type="PackedScene" uid="uid://bhgsjqj0s41f5" path="res://scenes/world.tscn" id="1_aynem"]
+[ext_resource type="Script" uid="uid://l1y6jkptgvwf" path="res://scripts/master.gd" id="1_jooxx"]
+[ext_resource type="Texture2D" uid="uid://djo0nh5tjknll" path="res://textures/gleebles.png" id="2_jooxx"]
+[ext_resource type="Texture2D" uid="uid://bfyfvblvebh6b" path="res://textures/heart.png" id="3_2o3k7"]
+[ext_resource type="Texture2D" uid="uid://ducrckur87dyd" path="res://textures/items/star.png" id="4_kjytq"]
+[ext_resource type="Texture2D" uid="uid://bpjesmhx77ma4" path="res://textures/super_star.png" id="5_56xkn"]
+[ext_resource type="Texture2D" uid="uid://bvs4bylhjdp4p" path="res://textures/battery_full.png" id="6_hth0s"]
+[ext_resource type="AudioStream" uid="uid://ccan36jowgly7" path="res://audio/dit.wav" id="7_kjytq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_aynem"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -25,7 +31,13 @@ fog_depth_begin = 20.0
 fog_depth_end = 200.0
 adjustment_enabled = true
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_56xkn"]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("7_kjytq")
+
 [node name="Master" type="Control" unique_id=333255751]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,13 +45,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("1_jooxx")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=397619172]
 environment = SubResource("Environment_rnotf")
 
-[node name="World" parent="." unique_id=1385867362 instance=ExtResource("1_aynem")]
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1929897901]
+[node name="EndScreen" type="ColorRect" parent="." unique_id=1929897901]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -48,3 +59,362 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="RichTextLabel" parent="EndScreen" unique_id=322550440]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -216.0
+offset_bottom = -128.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "GAME OVER"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="RichTextLabel" parent="EndScreen" unique_id=424920278]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -110.0
+offset_bottom = -55.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "Score: -"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="ItemLabel" type="RichTextLabel" parent="EndScreen" unique_id=542505050]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -43.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "Collected items:"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="ItemContainer" type="HBoxContainer" parent="EndScreen" unique_id=431096714]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = 12.0
+offset_right = 34.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="EndScreen" unique_id=1775016798]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -209.0
+offset_right = 60.0
+offset_bottom = -156.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Restart"
+
+[node name="MenuButton" type="Button" parent="EndScreen" unique_id=500705837]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -146.0
+offset_right = 60.0
+offset_bottom = -93.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Main Menu"
+
+[node name="LoadingScreen" type="ColorRect" parent="." unique_id=468642524]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Title" type="RichTextLabel" parent="LoadingScreen" unique_id=495760501]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -44.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "Loading [wave]...[/wave]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="TitleScreen" type="TextureRect" parent="." unique_id=1295385585]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_jooxx")
+expand_mode = 3
+
+[node name="Title" type="RichTextLabel" parent="TitleScreen" unique_id=640472533]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 88.0
+offset_bottom = 176.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 19
+theme_override_font_sizes/normal_font_size = 72
+bbcode_enabled = true
+text = "[wave]Escape the Gleebles[/wave]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="TitleScreen" unique_id=958975941]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -135.0
+offset_right = 4.0
+offset_bottom = -127.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 48
+text = "Play"
+
+[node name="TutorialScreen" type="ColorRect" parent="." unique_id=426454487]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ContinueText" type="Label" parent="TutorialScreen" unique_id=1469502590]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Click to continue..."
+
+[node name="Info1" type="RichTextLabel" parent="TutorialScreen" unique_id=1543181218]
+visible = false
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+text = "You have stolen a warp drive from the Gleebles.
+
+You must now escape in your car or you will be caught.
+"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Info2" type="RichTextLabel" parent="TutorialScreen" unique_id=2009209270]
+visible = false
+clip_contents = false
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+text = "Charge the energy bar to full, then crank the lever to Warp."
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Heart" type="TextureRect" parent="TutorialScreen/Info2" unique_id=1540786637]
+layout_mode = 1
+offset_left = -125.0
+offset_top = -200.0
+offset_right = 3.0
+offset_bottom = -72.0
+texture = ExtResource("3_2o3k7")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TutorialScreen/Info2/Heart" unique_id=343490829]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -112.5
+offset_top = -23.0
+offset_right = 112.5
+grow_horizontal = 2
+grow_vertical = 0
+text = "I give health when picked up"
+
+[node name="Star" type="TextureRect" parent="TutorialScreen/Info2" unique_id=74239917]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = 32.0
+offset_right = 3.0
+offset_bottom = 160.0
+grow_vertical = 0
+texture = ExtResource("4_kjytq")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TutorialScreen/Info2/Star" unique_id=1731887581]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -112.5
+offset_top = -8.0
+offset_right = 112.5
+offset_bottom = 15.000153
+grow_horizontal = 2
+grow_vertical = 0
+text = "I give bonus score when picked up"
+
+[node name="SuperStar" type="TextureRect" parent="TutorialScreen/Info2" unique_id=1722270322]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_top = 32.0
+offset_right = 125.0
+offset_bottom = 160.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("5_56xkn")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TutorialScreen/Info2/SuperStar" unique_id=153807006]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -112.5
+offset_top = -8.0
+offset_right = 112.5
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "I give bonus multiplier when picked up"
+
+[node name="Battery" type="TextureRect" parent="TutorialScreen/Info2" unique_id=1778253863]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -3.0
+offset_top = -200.0
+offset_right = 125.0
+offset_bottom = -72.0
+grow_horizontal = 0
+texture = ExtResource("6_hth0s")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="TutorialScreen/Info2/Battery" unique_id=666062337]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -112.5
+offset_top = -23.0
+offset_right = 112.5
+grow_horizontal = 2
+grow_vertical = 0
+text = "I give charge when picked up"
+
+[node name="MenuSound" type="AudioStreamPlayer" parent="." unique_id=141270434]
+stream = SubResource("AudioStreamRandomizer_56xkn")
+volume_db = -10.0
+max_polyphony = 8
+bus = &"SFX"
+
+[connection signal="pressed" from="EndScreen/Button" to="." method="restart"]
+[connection signal="pressed" from="EndScreen/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="TitleScreen/Button" to="." method="_on_button_pressed"]
