@@ -10,10 +10,13 @@ config_version=5
 
 [application]
 
-config/name="fpdrive"
+config/name="Escape The Gleebles"
+config/version="1.0"
 run/main_scene="uid://dq6ctgxl5tby7"
 config/features=PackedStringArray("4.6", "GL Compatibility")
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/image="uid://djo0nh5tjknll"
+config/icon="uid://bvs4bylhjdp4p"
 
 [audio]
 
