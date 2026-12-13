@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://dq6ctgxl5tby7"]
 
 [ext_resource type="Script" uid="uid://l1y6jkptgvwf" path="res://scripts/master.gd" id="1_jooxx"]
-[ext_resource type="Texture2D" uid="uid://djo0nh5tjknll" path="res://textures/gleebles.png" id="2_jooxx"]
+[ext_resource type="Texture2D" uid="uid://geucmb0k4yrq" path="res://textures/title.png" id="2_hth0s"]
 [ext_resource type="Texture2D" uid="uid://bfyfvblvebh6b" path="res://textures/heart.png" id="3_2o3k7"]
 [ext_resource type="Texture2D" uid="uid://ducrckur87dyd" path="res://textures/items/star.png" id="4_kjytq"]
 [ext_resource type="Texture2D" uid="uid://bpjesmhx77ma4" path="res://textures/super_star.png" id="5_56xkn"]
 [ext_resource type="Texture2D" uid="uid://bvs4bylhjdp4p" path="res://textures/battery_full.png" id="6_hth0s"]
 [ext_resource type="AudioStream" uid="uid://ccan36jowgly7" path="res://audio/dit.wav" id="7_kjytq"]
 [ext_resource type="AudioStream" uid="uid://dli417k2oawus" path="res://audio/defeat.ogg" id="8_56xkn"]
+[ext_resource type="Script" uid="uid://48t7gswe0fi4" path="res://scripts/shader_cam.gd" id="9_hth0s"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_aynem"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -36,6 +37,135 @@ adjustment_enabled = true
 random_pitch = 1.122462
 streams_count = 1
 stream_0/stream = ExtResource("7_kjytq")
+
+[sub_resource type="Shader" id="Shader_56xkn"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.6.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform ivec2 albedo_texture_size;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+uniform sampler2D texture_metallic : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r, filter_linear_mipmap, repeat_enable;
+
+uniform float specular : hint_range(0.0, 1.0, 0.01);
+uniform float metallic : hint_range(0.0, 1.0, 0.01);
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+group_uniforms rock;
+uniform sampler2D noise_sample;
+
+void vertex() {
+	UV = UV * uv1_scale.xy + uv1_offset.xy;
+	VERTEX += vec3(texture(noise_sample, UV*UV).b, texture(noise_sample, UV/UV).g, texture(noise_sample, UV).r) * 0.2;
+}
+
+void fragment() {
+	vec2 base_uv = UV;
+
+	vec4 albedo_tex = texture(texture_albedo, base_uv);
+
+	// Vertex Color Use as Albedo: Enabled
+	albedo_tex *= COLOR;
+
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+
+	float metallic_tex = dot(texture(texture_metallic, base_uv), metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	SPECULAR = specular;
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	float roughness_tex = dot(texture(texture_roughness, base_uv), roughness_texture_channel);
+	ROUGHNESS = roughness_tex * roughness;
+}
+"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_c6lak"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hth0s"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_c6lak")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c1sck"]
+render_priority = 0
+shader = SubResource("Shader_56xkn")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(1, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/noise_sample = SubResource("NoiseTexture2D_hth0s")
+
+[sub_resource type="SphereMesh" id="SphereMesh_bsins"]
+material = SubResource("ShaderMaterial_c1sck")
+radial_segments = 16
+rings = 8
+
+[sub_resource type="Curve" id="Curve_0rfgw"]
+_data = [Vector2(0, 0.16415024), 0.0, 4.500487, 0, 0, Vector2(0.60443676, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.047248125), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_qe1lc"]
+offsets = PackedFloat32Array(0, 0.5994658)
+colors = PackedColorArray(1, 0.41568628, 0.33333334, 1, 0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_hth0s"]
+offsets = PackedFloat32Array(0.46879503, 0.83049715)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_e2of5"]
+gradient = SubResource("Gradient_hth0s")
+
+[sub_resource type="Curve" id="Curve_bsins"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.14554049, 0.5635657), 0.6601229, 0.6601229, 0, 0, Vector2(0.6150241, 0.2615686), 0.19762026, 0.19762026, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_01gm8"]
+curve = SubResource("Curve_bsins")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0rfgw"]
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, -1, 0)
+spread = 145.0
+initial_velocity_min = 1.1999999
+initial_velocity_max = 1.9
+angular_velocity_min = -500.0
+angular_velocity_max = 499.99997
+scale_curve = SubResource("CurveTexture_01gm8")
+color_ramp = SubResource("GradientTexture1D_e2of5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5alo1"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_2o3k7")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_qe1lc"]
+material = SubResource("StandardMaterial3D_5alo1")
 
 [node name="Master" type="Control" unique_id=333255751]
 process_mode = 3
@@ -191,7 +321,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("2_jooxx")
+texture = ExtResource("2_hth0s")
 expand_mode = 3
 
 [node name="Title" type="RichTextLabel" parent="TitleScreen" unique_id=640472533]
@@ -293,7 +423,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/normal_font_size = 24
 theme_override_font_sizes/bold_font_size = 24
-text = "Charge the energy bar to full, then crank the lever to Warp."
+text = "Charge the energy bar to full, then crank the lever to Warp.
+
+When you run out of hearts, you lose. Warp also recharges hearts when you are low."
 fit_content = true
 horizontal_alignment = 1
 
@@ -419,6 +551,46 @@ bus = &"SFX"
 [node name="CrashSound" type="AudioStreamPlayer" parent="." unique_id=1273263608]
 stream = ExtResource("8_56xkn")
 bus = &"SFX"
+
+[node name="ShaderCam" type="Camera3D" parent="." unique_id=475984651]
+script = ExtResource("9_hth0s")
+
+[node name="Particles" type="CPUParticles3D" parent="ShaderCam" unique_id=2046612470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+emitting = false
+amount = 20
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("SphereMesh_bsins")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.25
+emission_ring_radius = 1.0
+emission_ring_inner_radius = 0.85
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 104.12
+initial_velocity_min = 8.0
+initial_velocity_max = 12.0
+angular_velocity_min = -2.0
+angular_velocity_max = 2.0
+angle_min = -50.0
+angle_max = 50.0
+scale_amount_curve = SubResource("Curve_0rfgw")
+color_ramp = SubResource("Gradient_qe1lc")
+
+[node name="HeartParticles" type="GPUParticles3D" parent="ShaderCam" unique_id=2019212429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 2.6, -0.1)
+emitting = false
+amount = 6
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 40
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_0rfgw")
+draw_pass_1 = SubResource("QuadMesh_qe1lc")
 
 [connection signal="pressed" from="EndScreen/Button" to="." method="restart"]
 [connection signal="pressed" from="EndScreen/MenuButton" to="." method="_on_menu_button_pressed"]

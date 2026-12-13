@@ -44,8 +44,10 @@ func restart():
 	$TitleScreen.visible = false
 	$TutorialScreen.visible = false
 	await get_tree().process_frame
-	if $World:
+	if get_node("World"):
 		$World.free()
+	for child in $EndScreen/ItemContainer.get_children():
+		child.queue_free()
 	UI.full_reset()
 	var world = load("res://scenes/world.tscn").instantiate()
 	world.process_mode = Node.PROCESS_MODE_PAUSABLE

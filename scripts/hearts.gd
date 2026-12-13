@@ -10,7 +10,6 @@ func _ready() -> void:
 	add_health(5)
 
 
-
 func add_health(amount):
 	for i in range(amount):
 		health += 1
@@ -24,6 +23,10 @@ func add_health(amount):
 
 
 func remove_health(amount):
+	if get_parent().get_node("HeartParticles").emitting:
+		get_parent().get_node("HeartParticles2").emitting = true
+	else:
+		get_parent().get_node("HeartParticles").emitting = true
 	health -= amount
 	if health > 0:
 		for i in range(amount):

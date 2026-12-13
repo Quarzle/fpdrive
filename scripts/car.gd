@@ -33,6 +33,7 @@ var vincible = true
 var boosting = false
 
 var button_abilities = []
+var reactivation_delay = 0
 
 func _ready() -> void:
 	SystemBridge.car = self
@@ -51,6 +52,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	reactivation_delay -= delta
 	var mouse_pos := get_viewport().get_mouse_position()
 
 	# Calculate the mouse ray and target in this node's local space.
@@ -287,22 +289,18 @@ func _on_hitbox_area_entered(area: Area3D) -> void:
 		if UI.has_powerup("Hoarder's Sack") and vincible:
 			if type == 0:
 				$Hearts.add_health(1)
-				area.get_parent().notify()
 				$PickupCollectSound.play()
 
 			if type == 1:
 				UI.gain_energy(1)
-				area.get_parent().notify()
 				$PickupCollectSound.play()
 
 			if type == 2:
 				SystemBridge.generator.score_level_mult_bonus += 0.1
-				area.get_parent().notify()
 				$PickupCollectSound.play()
 
 			if type == 3:
 				SystemBridge.generator.score += 1000
-				area.get_parent().notify()
 				$PickupCollectSound.play()
 
 
@@ -346,6 +344,10 @@ func descend():
 
 
 func activate_ability(ability):
+	if reactivation_delay > 0:
+		return
+	reactivation_delay = 0.1
+	# print("activating:", ability)
 	match ability["name"]:
 		"Time Dilation Button":
 			$TimeStopSound.play()

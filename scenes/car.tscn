@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bcssjgojb0tat" path="res://scenes/arm.tscn" id="2_qt2eu"]
 [ext_resource type="Shader" uid="uid://bakkpdodvmrjv" path="res://outline.gdshader" id="3_jtldb"]
 [ext_resource type="Script" uid="uid://b7al266qwt85p" path="res://scripts/hearts.gd" id="5_3mrxu"]
+[ext_resource type="Texture2D" uid="uid://bfyfvblvebh6b" path="res://textures/heart.png" id="6_5alo1"]
 [ext_resource type="PackedScene" uid="uid://di34afw5lj7sb" path="res://models/lever.glb" id="6_cp117"]
 [ext_resource type="Script" uid="uid://bdq6b4k3xlthp" path="res://scripts/world_space_ui.gd" id="7_4clw4"]
 [ext_resource type="AudioStream" uid="uid://y2pdh5lbtlwi" path="res://audio/screech1.ogg" id="8_uraa1"]
@@ -76,6 +77,47 @@ shadow_mesh = SubResource("ArrayMesh_agowh")
 [sub_resource type="BoxShape3D" id="BoxShape3D_jtldb"]
 size = Vector3(7.1, 3.5, 3.6815429)
 
+[sub_resource type="Gradient" id="Gradient_5alo1"]
+offsets = PackedFloat32Array(0.46879503, 0.83049715)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5alo1"]
+gradient = SubResource("Gradient_5alo1")
+
+[sub_resource type="Curve" id="Curve_ukyks"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.14554049, 0.5635657), 0.6601229, 0.6601229, 0, 0, Vector2(0.6150241, 0.2615686), 0.19762026, 0.19762026, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_e2of5"]
+curve = SubResource("Curve_ukyks")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ukyks"]
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, -1, 0)
+spread = 145.0
+initial_velocity_min = 1.1999999
+initial_velocity_max = 1.9
+angular_velocity_min = -500.0
+angular_velocity_max = 499.99997
+scale_curve = SubResource("CurveTexture_e2of5")
+color_ramp = SubResource("GradientTexture1D_5alo1")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_01gm8"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_5alo1")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_01gm8"]
+material = SubResource("StandardMaterial3D_01gm8")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cp117"]
 albedo_color = Color(0.3065509, 0.30655092, 0.3065509, 1)
 
@@ -134,6 +176,7 @@ transform = Transform3D(2, 0, 0, 0, 0.05, 0, 0, 0, 2.2, 0, 3, 0)
 
 [node name="Camera3D" type="Camera3D" parent="." index="1" unique_id=2005674724]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.4, 1.9, 1.1)
+current = true
 near = 0.001
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Camera3D" index="0" unique_id=1416349197]
@@ -155,80 +198,102 @@ mesh = SubResource("ArrayMesh_50v30")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5499998, 1.25, 0.1592285)
 shape = SubResource("BoxShape3D_jtldb")
 
-[node name="Hearts" type="Node3D" parent="." index="5" unique_id=1633826841]
+[node name="HeartParticles" type="GPUParticles3D" parent="." index="5" unique_id=9682880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 2.6, -0.1)
+emitting = false
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 40
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_ukyks")
+draw_pass_1 = SubResource("QuadMesh_01gm8")
+
+[node name="HeartParticles2" type="GPUParticles3D" parent="." index="6" unique_id=413039803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 2.6, -0.1)
+emitting = false
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 40
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_ukyks")
+draw_pass_1 = SubResource("QuadMesh_01gm8")
+
+[node name="Hearts" type="Node3D" parent="." index="7" unique_id=1633826841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 3, -0.1)
 script = ExtResource("5_3mrxu")
 
-[node name="lever" parent="." index="6" unique_id=1490257464 instance=ExtResource("6_cp117")]
+[node name="lever" parent="." index="8" unique_id=1490257464 instance=ExtResource("6_cp117")]
 transform = Transform3D(0.9811378, -0.19330972, 0, 0.19330972, 0.9811378, 0, 0, 0, 1, -2.3200908, 1, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="7" unique_id=1341840727]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="9" unique_id=1341840727]
 transform = Transform3D(0.9811378, -0.19330972, 0, 0.19330972, 0.9811378, 0, 0, 0, 1, -2.3461323, 1.0153668, 0)
 mesh = SubResource("BoxMesh_4clw4")
 
-[node name="EnergyAlert" type="Label3D" parent="." index="8" unique_id=369895791]
+[node name="EnergyAlert" type="Label3D" parent="." index="10" unique_id=369895791]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.9, 1.3999999, 0)
 pixel_size = 0.0035
 modulate = Color(0.85490197, 0.33333334, 0.2509804, 1)
 text = "Not enough energy!"
 script = ExtResource("7_4clw4")
 
-[node name="ScreechSound" type="AudioStreamPlayer" parent="." index="9" unique_id=641577983]
+[node name="ScreechSound" type="AudioStreamPlayer" parent="." index="11" unique_id=641577983]
 stream = SubResource("AudioStreamRandomizer_ugdpj")
 volume_db = -8.5
 pitch_scale = 0.95
 max_polyphony = 8
 bus = &"SFX"
 
-[node name="EngineSound" type="AudioStreamPlayer" parent="." index="10" unique_id=1355678952]
+[node name="EngineSound" type="AudioStreamPlayer" parent="." index="12" unique_id=1355678952]
 stream = ExtResource("10_gm33m")
 volume_db = -17.0
 pitch_scale = 0.9
 bus = &"SFX"
 
-[node name="CrashSound" type="AudioStreamPlayer" parent="." index="11" unique_id=935783545]
+[node name="CrashSound" type="AudioStreamPlayer" parent="." index="13" unique_id=935783545]
 stream = SubResource("AudioStreamRandomizer_a1jdg")
 volume_db = -5.0
 pitch_scale = 0.9
 max_polyphony = 16
 bus = &"SFX"
 
-[node name="BarrierSound" type="AudioStreamPlayer" parent="." index="12" unique_id=248184312]
+[node name="BarrierSound" type="AudioStreamPlayer" parent="." index="14" unique_id=248184312]
 stream = SubResource("AudioStreamRandomizer_7vqyg")
 volume_db = -5.0
 pitch_scale = 0.9
 max_polyphony = 16
 bus = &"SFX"
 
-[node name="SwitchSound" type="AudioStreamPlayer" parent="." index="13" unique_id=1484118191]
+[node name="SwitchSound" type="AudioStreamPlayer" parent="." index="15" unique_id=1484118191]
 stream = SubResource("AudioStreamRandomizer_l8qg8")
 volume_db = -4.5
 pitch_scale = 0.9
 bus = &"SFX"
 
-[node name="EmpoweredSwitchSound" type="AudioStreamPlayer" parent="." index="14" unique_id=224573273]
+[node name="EmpoweredSwitchSound" type="AudioStreamPlayer" parent="." index="16" unique_id=224573273]
 stream = SubResource("AudioStreamRandomizer_f45sw")
 bus = &"SFX"
 
-[node name="TimeStopSound" type="AudioStreamPlayer" parent="." index="15" unique_id=1788280063]
+[node name="TimeStopSound" type="AudioStreamPlayer" parent="." index="17" unique_id=1788280063]
 stream = SubResource("AudioStreamRandomizer_wqyfr")
 volume_db = -4.5
 pitch_scale = 0.9
 bus = &"SFX"
 
-[node name="BoostSound" type="AudioStreamPlayer" parent="." index="16" unique_id=1143533939]
+[node name="BoostSound" type="AudioStreamPlayer" parent="." index="18" unique_id=1143533939]
 stream = ExtResource("16_f45sw")
 volume_db = -5.0
 pitch_scale = 0.9
 bus = &"SFX"
 
-[node name="button1" parent="." index="17" unique_id=1160864835 instance=ExtResource("15_7vqyg")]
+[node name="button1" parent="." index="19" unique_id=1160864835 instance=ExtResource("15_7vqyg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.6478473, 0)
 
-[node name="button2" parent="." index="18" unique_id=809481836 instance=ExtResource("15_7vqyg")]
+[node name="button2" parent="." index="20" unique_id=809481836 instance=ExtResource("15_7vqyg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.6478473, 0)
 
-[node name="PickupCollectSound" type="AudioStreamPlayer" parent="." index="19" unique_id=59236993]
+[node name="PickupCollectSound" type="AudioStreamPlayer" parent="." index="21" unique_id=59236993]
 stream = SubResource("AudioStreamRandomizer_5alo1")
 volume_db = -7.0
 pitch_scale = 1.5
