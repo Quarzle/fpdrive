@@ -28,7 +28,7 @@ const POWERUPS = [
 	{
 		"name": "Oil",
 	 	"type": PowerupType.PASSIVE, 
-		"text": "Increase handling and speed",
+		"text": "Increase handling, speed, and score",
 		"texture": preload("uid://owc8jhctkjwf")
 	},
 	{
@@ -70,7 +70,7 @@ const POWERUPS = [
 	{
 		"name": "Hoarder's Sack",
 	 	"type": PowerupType.PASSIVE, 
-		"text": "Whenever you pick up a minor item, receive 2 of it.",
+		"text": "Whenever you get a pickup, double it.",
 		"texture": preload("uid://dt1dd2560swwa")
 	},
 	{
@@ -78,6 +78,12 @@ const POWERUPS = [
 	 	"type": PowerupType.PASSIVE, 
 		"text": "Gain double passive energy generation",
 		"texture": preload("uid://chblaqi6j242l")
+	},
+	{
+		"name": "Prismatic Fibre",
+	 	"type": PowerupType.PASSIVE, 
+		"text": "The steering wheel can turn further in either direction",
+		"texture": preload("uid://c5ok208a2x4u2")
 	},
 ]
 

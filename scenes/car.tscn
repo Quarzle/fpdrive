@@ -19,6 +19,8 @@
 [ext_resource type="AudioStream" uid="uid://dkui6qscy3x8x" path="res://audio/stop.ogg" id="15_l8qg8"]
 [ext_resource type="AudioStream" uid="uid://b05xbptcwrwgm" path="res://audio/boost.ogg" id="16_f45sw"]
 [ext_resource type="AudioStream" uid="uid://dqeuyhrpwwulu" path="res://audio/power_up.wav" id="18_wqyfr"]
+[ext_resource type="AudioStream" uid="uid://skauxh5kan4w" path="res://audio/bsc(to1.49.65).ogg" id="20_e2of5"]
+[ext_resource type="AudioStream" uid="uid://3pcke3weveej" path="res://audio/bsc(to1.49.65)_calm.ogg" id="21_01gm8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_50v30"]
 render_priority = 0
@@ -299,5 +301,15 @@ volume_db = -7.0
 pitch_scale = 1.5
 max_polyphony = 4
 bus = &"SFX"
+
+[node name="Music" type="AudioStreamPlayer" parent="." index="22" unique_id=1626601290]
+stream = ExtResource("20_e2of5")
+volume_db = -15.0
+bus = &"Music"
+
+[node name="MusicItems" type="AudioStreamPlayer" parent="." index="23" unique_id=213844978]
+stream = ExtResource("21_01gm8")
+volume_db = -15.0
+bus = &"Music"
 
 [connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]

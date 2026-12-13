@@ -8,6 +8,7 @@ var teaching = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	$MenuMusic.play()
 	teaching = false
 	SystemBridge.master_scene = self
 	$TitleScreen.visible = true
@@ -22,6 +23,7 @@ func _process(_delta: float) -> void:
 
 
 func game_over():
+	$MenuMusic.play()
 	teaching = false
 	$CrashSound.play()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -43,6 +45,7 @@ func restart():
 	$EndScreen.visible = false
 	$TitleScreen.visible = false
 	$TutorialScreen.visible = false
+	$MenuMusic.stop()
 	await get_tree().process_frame
 	if get_node("World"):
 		$World.free()

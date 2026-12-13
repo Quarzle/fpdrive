@@ -39,6 +39,10 @@ func _ready() -> void:
 	SystemBridge.car = self
 	camera.fov = 75.0
 	$EngineSound.play()
+	$Music.play()
+	$MusicItems.play()
+	$Music.volume_db = -13
+	$MusicItems.volume_db = -60
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 
 
@@ -116,8 +120,11 @@ func _process(delta: float) -> void:
 		if arm.get_arm_mode() == Arm.Mode.GRAB:
 			var hand_angle_change := wrapf(hand_angle - steering_wheel_hand_angle_start, -PI, PI)
 			var proposed_rotation = steering_wheel_rotation_offset - hand_angle_change
-
-			wheel.rotation.x = clamp(proposed_rotation, -PI / 3.0, PI / 3.0) + wheel_neutral
+			
+			if UI.has_powerup("Prismatic Fibre"):
+				wheel.rotation.x = clamp(proposed_rotation, -PI / 2.0, PI / 2.0) + wheel_neutral
+			else:
+				wheel.rotation.x = clamp(proposed_rotation, -PI / 3.0, PI / 3.0) + wheel_neutral
 
 			var arm_target_x = -wrapf(hand_angle, -PI, PI) + PI / 2.0
 			var arm_target_rotation = Quaternion(Vector3.RIGHT, arm_target_x)
@@ -325,11 +332,15 @@ func ascend():
 		await get_tree().create_timer(0.01).timeout
 	position.z = 0
 	$EngineSound.stop()
+	$Music.volume_db = -60
+	$MusicItems.volume_db = -15.5
 	if $Hearts.health < 5:
 		$Hearts.add_health(1)
 
 
 func descend():
+	$Music.volume_db = -13
+	$MusicItems.volume_db = -60
 	$EngineSound.play()
 	SystemBridge.generator.speed -= 5
 	position.z = 0
